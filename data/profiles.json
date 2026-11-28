@@ -7,8 +7,29 @@
     "bio": "Architecture student obsessed with brutalist buildings, iced matcha, and 35mm film photography. Let's debate playlist curation.",
     "college": "CEPT University",
     "city": "Ahmedabad",
-    "interests": ["Architecture", "Film Photography", "Matcha", "Indie Rock"],
-    "hasLikedUser": true
+    "interests": [
+      "Architecture",
+      "Film Photography",
+      "Matcha",
+      "Indie Rock"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "My simple pleasures",
+        "answer": "Iced matcha, acoustic playlists, and spontaneous bookstore visits."
+      },
+      {
+        "question": "Best travel story",
+        "answer": "Missed my train in Gokarna and ended up discovering a hidden cliffside cafe."
+      }
+    ],
+    "major": "Architecture & Design"
   },
   {
     "id": "coy-2",
@@ -18,8 +39,29 @@
     "bio": "Economics major at SRCC. Half my personality is Formula 1, the other half is searching for the city's crispest sourdough.",
     "college": "SRCC, Delhi University",
     "city": "New Delhi",
-    "interests": ["Formula 1", "Sourdough", "Podcasts", "Debating"],
-    "hasLikedUser": false
+    "interests": [
+      "Formula 1",
+      "Sourdough",
+      "Podcasts",
+      "Debating"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "I get overly excited about",
+        "answer": "Formula 1 qualifying laps and finding the crispiest croissants in town."
+      },
+      {
+        "question": "Two truths and a lie",
+        "answer": "Can solve a Rubik cube in 40s, broke an arm skateboarding, watched 100 films this year."
+      }
+    ],
+    "major": "Economics & Finance"
   },
   {
     "id": "coy-3",
@@ -29,8 +71,29 @@
     "bio": "Psychology sophomore. Probably analyzing your Spotify top artists. Huge believer in golden hour walks and thrift store finds.",
     "college": "St. Xavier's College",
     "city": "Mumbai",
-    "interests": ["Psychology", "Thrifting", "Sunset Walks", "Fleabag"],
-    "hasLikedUser": true
+    "interests": [
+      "Psychology",
+      "Thrifting",
+      "Sunset Walks",
+      "Fleabag"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A boundary of mine",
+        "answer": "No phone calls during dinner; good food deserves full attention."
+      },
+      {
+        "question": "My most irrational fear",
+        "answer": "Stepping on dry crunchy leaves that make zero crunch sound."
+      }
+    ],
+    "major": "Computer Science"
   },
   {
     "id": "coy-4",
@@ -40,8 +103,29 @@
     "bio": "Tech consultant by day, aspiring electronic music producer by night. Always down for late night chai and philosophical banter.",
     "college": "BITS Pilani",
     "city": "Bengaluru",
-    "interests": ["Music Production", "Chai", "Synthesizers", "Bouldering"],
-    "hasLikedUser": true
+    "interests": [
+      "Music Production",
+      "Chai",
+      "Synthesizers",
+      "Bouldering"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "The way to win me over",
+        "answer": "Recommend me an album that will ruin my emotional stability for 3 business days."
+      },
+      {
+        "question": "Green flags I look for",
+        "answer": "Being kind to waitstaff and having niche Spotify playlists."
+      }
+    ],
+    "major": "Mechanical Engineering"
   },
   {
     "id": "coy-5",
@@ -51,8 +135,29 @@
     "bio": "Literature graduate reading 3 books at once. If you can make me laugh with dry humor, we'll get along effortlessly.",
     "college": "Miranda House, DU",
     "city": "New Delhi",
-    "interests": ["Literature", "Bookstores", "Museums", "Coffee"],
-    "hasLikedUser": false
+    "interests": [
+      "Literature",
+      "Bookstores",
+      "Museums",
+      "Coffee"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A typical Sunday",
+        "answer": "Slow pour-over coffee, reading 50 pages of fiction, and an evening stroll."
+      },
+      {
+        "question": "Together we could",
+        "answer": "Compete in campus pub trivia and aggressively guess 80s movie soundtracks."
+      }
+    ],
+    "major": "English Literature"
   },
   {
     "id": "coy-6",
@@ -62,8 +167,29 @@
     "bio": "Mechanical engineer building Formula Student electric racecars. I make questionable food combinations that surprisingly slap.",
     "college": "IIT Madras",
     "city": "Chennai",
-    "interests": ["Automotive", "Robotics", "Street Food", "Gaming"],
-    "hasLikedUser": true
+    "interests": [
+      "Automotive",
+      "Robotics",
+      "Street Food",
+      "Gaming"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "My simple pleasures",
+        "answer": "Iced matcha, acoustic playlists, and spontaneous bookstore visits."
+      },
+      {
+        "question": "Best travel story",
+        "answer": "Missed my train in Gokarna and ended up discovering a hidden cliffside cafe."
+      }
+    ],
+    "major": "Media & Journalism"
   },
   {
     "id": "coy-7",
@@ -73,8 +199,29 @@
     "bio": "Design student creating motion graphics and UI. Running on espresso shots and Pinterest moodboards. Tell me your top 3 animated films.",
     "college": "NID Ahmedabad",
     "city": "Ahmedabad",
-    "interests": ["UI/UX", "Animation", "Espresso", "Typography"],
-    "hasLikedUser": false
+    "interests": [
+      "UI/UX",
+      "Animation",
+      "Espresso",
+      "Typography"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "I get overly excited about",
+        "answer": "Formula 1 qualifying laps and finding the crispiest croissants in town."
+      },
+      {
+        "question": "Two truths and a lie",
+        "answer": "Can solve a Rubik cube in 40s, broke an arm skateboarding, watched 100 films this year."
+      }
+    ],
+    "major": "Psychology"
   },
   {
     "id": "coy-8",
@@ -84,8 +231,29 @@
     "bio": "Culinary school graduate running a pop-up kitchen. My secret talent is guessing your mood by what midnight snack you crave.",
     "college": "IHM Pusa",
     "city": "Mumbai",
-    "interests": ["Culinary Arts", "Wine Tasting", "Jazz", "Baking"],
-    "hasLikedUser": true
+    "interests": [
+      "Culinary Arts",
+      "Wine Tasting",
+      "Jazz",
+      "Baking"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A boundary of mine",
+        "answer": "No phone calls during dinner; good food deserves full attention."
+      },
+      {
+        "question": "My most irrational fear",
+        "answer": "Stepping on dry crunchy leaves that make zero crunch sound."
+      }
+    ],
+    "major": "Fine Arts"
   },
   {
     "id": "coy-9",
@@ -95,8 +263,29 @@
     "bio": "Journalism & media student. Unapologetic cinema nerd who writes Letterboxd reviews nobody asked for.",
     "college": "Symbiosis Institute",
     "city": "Pune",
-    "interests": ["Letterboxd", "Cinema", "Podcasting", "Vinyl Records"],
-    "hasLikedUser": false
+    "interests": [
+      "Letterboxd",
+      "Cinema",
+      "Podcasting",
+      "Vinyl Records"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "The way to win me over",
+        "answer": "Recommend me an album that will ruin my emotional stability for 3 business days."
+      },
+      {
+        "question": "Green flags I look for",
+        "answer": "Being kind to waitstaff and having niche Spotify playlists."
+      }
+    ],
+    "major": "Law & Public Policy"
   },
   {
     "id": "coy-10",
@@ -106,8 +295,29 @@
     "bio": "Computer Science grad playing badminton at ungodly hours. Looking for someone to attend live standup comedy and indie concerts with.",
     "college": "RV College of Engineering",
     "city": "Bengaluru",
-    "interests": ["Badminton", "Standup Comedy", "Hackathons", "Concerts"],
-    "hasLikedUser": true
+    "interests": [
+      "Badminton",
+      "Standup Comedy",
+      "Hackathons",
+      "Concerts"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A typical Sunday",
+        "answer": "Slow pour-over coffee, reading 50 pages of fiction, and an evening stroll."
+      },
+      {
+        "question": "Together we could",
+        "answer": "Compete in campus pub trivia and aggressively guess 80s movie soundtracks."
+      }
+    ],
+    "major": "Business Administration"
   },
   {
     "id": "coy-11",
@@ -117,8 +327,29 @@
     "bio": "Fashion communication major. Can help you style an outfit in 60 seconds. Loves sunrise yoga and acoustic covers.",
     "college": "NIFT Delhi",
     "city": "New Delhi",
-    "interests": ["Fashion", "Yoga", "Acoustic Music", "Travel"],
-    "hasLikedUser": false
+    "interests": [
+      "Fashion",
+      "Yoga",
+      "Acoustic Music",
+      "Travel"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "My simple pleasures",
+        "answer": "Iced matcha, acoustic playlists, and spontaneous bookstore visits."
+      },
+      {
+        "question": "Best travel story",
+        "answer": "Missed my train in Gokarna and ended up discovering a hidden cliffside cafe."
+      }
+    ],
+    "major": "Architecture & Design"
   },
   {
     "id": "coy-12",
@@ -128,8 +359,29 @@
     "bio": "Fintech founder in training. Weekend trail runner and amateur mixologist. If you know great rooftop spots, let's talk.",
     "college": "ISB Mohali",
     "city": "Chandigarh",
-    "interests": ["Trail Running", "Startups", "Mixology", "Chess"],
-    "hasLikedUser": true
+    "interests": [
+      "Trail Running",
+      "Startups",
+      "Mixology",
+      "Chess"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "I get overly excited about",
+        "answer": "Formula 1 qualifying laps and finding the crispiest croissants in town."
+      },
+      {
+        "question": "Two truths and a lie",
+        "answer": "Can solve a Rubik cube in 40s, broke an arm skateboarding, watched 100 films this year."
+      }
+    ],
+    "major": "Economics & Finance"
   },
   {
     "id": "coy-13",
@@ -139,8 +391,29 @@
     "bio": "Biochem research assistant with a passion for ceramic pottery and botanical gardens. Low-key competitive at board games.",
     "college": "IISc Bangalore",
     "city": "Bengaluru",
-    "interests": ["Ceramics", "Biotech", "Board Games", "Plant Care"],
-    "hasLikedUser": false
+    "interests": [
+      "Ceramics",
+      "Biotech",
+      "Board Games",
+      "Plant Care"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A boundary of mine",
+        "answer": "No phone calls during dinner; good food deserves full attention."
+      },
+      {
+        "question": "My most irrational fear",
+        "answer": "Stepping on dry crunchy leaves that make zero crunch sound."
+      }
+    ],
+    "major": "Computer Science"
   },
   {
     "id": "coy-14",
@@ -150,8 +423,29 @@
     "bio": "Marine biology student and scuba certified. Best conversations happen over sunset coffee or salty beach breeze.",
     "college": "Goa University",
     "city": "Panaji",
-    "interests": ["Scuba Diving", "Marine Life", "Surfing", "Acoustic Jam"],
-    "hasLikedUser": true
+    "interests": [
+      "Scuba Diving",
+      "Marine Life",
+      "Surfing",
+      "Acoustic Jam"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "The way to win me over",
+        "answer": "Recommend me an album that will ruin my emotional stability for 3 business days."
+      },
+      {
+        "question": "Green flags I look for",
+        "answer": "Being kind to waitstaff and having niche Spotify playlists."
+      }
+    ],
+    "major": "Mechanical Engineering"
   },
   {
     "id": "coy-15",
@@ -161,8 +455,29 @@
     "bio": "Classical dancer (Bharatanatyam) turning modern dance enthusiast. Fluent in sarcasm and Hindi retro songs.",
     "college": "Stella Maris College",
     "city": "Chennai",
-    "interests": ["Dance", "Retro Music", "Coffee Shakes", "Poetry"],
-    "hasLikedUser": false
+    "interests": [
+      "Dance",
+      "Retro Music",
+      "Coffee Shakes",
+      "Poetry"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A typical Sunday",
+        "answer": "Slow pour-over coffee, reading 50 pages of fiction, and an evening stroll."
+      },
+      {
+        "question": "Together we could",
+        "answer": "Compete in campus pub trivia and aggressively guess 80s movie soundtracks."
+      }
+    ],
+    "major": "English Literature"
   },
   {
     "id": "coy-16",
@@ -172,8 +487,29 @@
     "bio": "Aerospace enthusiast & amateur astrophotographer. I can point out constellations while we sip hot cocoa on the terrace.",
     "college": "IIT Bombay",
     "city": "Mumbai",
-    "interests": ["Stargazing", "Astrophotography", "Sci-Fi", "Hiking"],
-    "hasLikedUser": true
+    "interests": [
+      "Stargazing",
+      "Astrophotography",
+      "Sci-Fi",
+      "Hiking"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "My simple pleasures",
+        "answer": "Iced matcha, acoustic playlists, and spontaneous bookstore visits."
+      },
+      {
+        "question": "Best travel story",
+        "answer": "Missed my train in Gokarna and ended up discovering a hidden cliffside cafe."
+      }
+    ],
+    "major": "Media & Journalism"
   },
   {
     "id": "coy-17",
@@ -183,8 +519,29 @@
     "bio": "Advertising copywriter who writes punchlines and catches flight deals. Big believer that roadside momos cure bad days.",
     "college": "Jadavpur University",
     "city": "Kolkata",
-    "interests": ["Copywriting", "Street Food", "Solo Travel", "Indie Pop"],
-    "hasLikedUser": false
+    "interests": [
+      "Copywriting",
+      "Street Food",
+      "Solo Travel",
+      "Indie Pop"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "I get overly excited about",
+        "answer": "Formula 1 qualifying laps and finding the crispiest croissants in town."
+      },
+      {
+        "question": "Two truths and a lie",
+        "answer": "Can solve a Rubik cube in 40s, broke an arm skateboarding, watched 100 films this year."
+      }
+    ],
+    "major": "Psychology"
   },
   {
     "id": "coy-18",
@@ -194,8 +551,29 @@
     "bio": "Architectural designer working on sustainable timber structures. Collector of vintage stamps and classic rock vinyls.",
     "college": "SPA Delhi",
     "city": "New Delhi",
-    "interests": ["Architecture", "Classic Rock", "Sketching", "Coffee"],
-    "hasLikedUser": true
+    "interests": [
+      "Architecture",
+      "Classic Rock",
+      "Sketching",
+      "Coffee"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A boundary of mine",
+        "answer": "No phone calls during dinner; good food deserves full attention."
+      },
+      {
+        "question": "My most irrational fear",
+        "answer": "Stepping on dry crunchy leaves that make zero crunch sound."
+      }
+    ],
+    "major": "Fine Arts"
   },
   {
     "id": "coy-19",
@@ -205,8 +583,29 @@
     "bio": "Computer vision researcher & avid pet foster. If my golden retriever approves of you, you're 90% there.",
     "college": "IIIT Hyderabad",
     "city": "Hyderabad",
-    "interests": ["AI & CV", "Dogs", "Baking", "Coldplay"],
-    "hasLikedUser": false
+    "interests": [
+      "AI & CV",
+      "Dogs",
+      "Baking",
+      "Coldplay"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "The way to win me over",
+        "answer": "Recommend me an album that will ruin my emotional stability for 3 business days."
+      },
+      {
+        "question": "Green flags I look for",
+        "answer": "Being kind to waitstaff and having niche Spotify playlists."
+      }
+    ],
+    "major": "Law & Public Policy"
   },
   {
     "id": "coy-20",
@@ -216,8 +615,29 @@
     "bio": "Sports management student and varsity football captain. Competitive on the pitch, soft-hearted off it.",
     "college": "Panjab University",
     "city": "Chandigarh",
-    "interests": ["Football", "Fitness", "Hip Hop", "Cooking"],
-    "hasLikedUser": true
+    "interests": [
+      "Football",
+      "Fitness",
+      "Hip Hop",
+      "Cooking"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A typical Sunday",
+        "answer": "Slow pour-over coffee, reading 50 pages of fiction, and an evening stroll."
+      },
+      {
+        "question": "Together we could",
+        "answer": "Compete in campus pub trivia and aggressively guess 80s movie soundtracks."
+      }
+    ],
+    "major": "Business Administration"
   },
   {
     "id": "coy-21",
@@ -227,8 +647,29 @@
     "bio": "Fine arts student who paints large abstract canvases. Always looking for peaceful art galleries and obscure tea stalls.",
     "college": "Faculty of Fine Arts, MSU",
     "city": "Vadodara",
-    "interests": ["Painting", "Art Galleries", "Chai", "Poetry"],
-    "hasLikedUser": false
+    "interests": [
+      "Painting",
+      "Art Galleries",
+      "Chai",
+      "Poetry"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "My simple pleasures",
+        "answer": "Iced matcha, acoustic playlists, and spontaneous bookstore visits."
+      },
+      {
+        "question": "Best travel story",
+        "answer": "Missed my train in Gokarna and ended up discovering a hidden cliffside cafe."
+      }
+    ],
+    "major": "Architecture & Design"
   },
   {
     "id": "coy-22",
@@ -238,8 +679,29 @@
     "bio": "Environmental engineer & wildlife volunteer. Spent last summer tracking leopards in Sahyadri. Can teach you bird calls.",
     "college": "COEP Pune",
     "city": "Pune",
-    "interests": ["Wildlife", "Trekking", "Guitar", "Camping"],
-    "hasLikedUser": true
+    "interests": [
+      "Wildlife",
+      "Trekking",
+      "Guitar",
+      "Camping"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "I get overly excited about",
+        "answer": "Formula 1 qualifying laps and finding the crispiest croissants in town."
+      },
+      {
+        "question": "Two truths and a lie",
+        "answer": "Can solve a Rubik cube in 40s, broke an arm skateboarding, watched 100 films this year."
+      }
+    ],
+    "major": "Economics & Finance"
   },
   {
     "id": "coy-23",
@@ -249,8 +711,29 @@
     "bio": "Law student doing moot courts and human rights research. Will argue passionately over the best slice of New York pizza.",
     "college": "NLSIU Bangalore",
     "city": "Bengaluru",
-    "interests": ["Debate", "Moot Court", "Pizza", "True Crime"],
-    "hasLikedUser": false
+    "interests": [
+      "Debate",
+      "Moot Court",
+      "Pizza",
+      "True Crime"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A boundary of mine",
+        "answer": "No phone calls during dinner; good food deserves full attention."
+      },
+      {
+        "question": "My most irrational fear",
+        "answer": "Stepping on dry crunchy leaves that make zero crunch sound."
+      }
+    ],
+    "major": "Computer Science"
   },
   {
     "id": "coy-24",
@@ -260,8 +743,29 @@
     "bio": "Urban planner fascinated by metro transit networks and walkability. Can find the best hidden bakeries in every city.",
     "college": "Jamia Millia Islamia",
     "city": "New Delhi",
-    "interests": ["Urbanism", "Cycling", "Bakeries", "Photography"],
-    "hasLikedUser": false
+    "interests": [
+      "Urbanism",
+      "Cycling",
+      "Bakeries",
+      "Photography"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "The way to win me over",
+        "answer": "Recommend me an album that will ruin my emotional stability for 3 business days."
+      },
+      {
+        "question": "Green flags I look for",
+        "answer": "Being kind to waitstaff and having niche Spotify playlists."
+      }
+    ],
+    "major": "Mechanical Engineering"
   },
   {
     "id": "coy-25",
@@ -271,8 +775,29 @@
     "bio": "Marketing strategist & dog parent. Enjoys spontaneous weekend getaways, good playlists, and iced vanilla lattes.",
     "college": "NMIMS Mumbai",
     "city": "Mumbai",
-    "interests": ["Marketing", "Road Trips", "Coffee", "Dogs"],
-    "hasLikedUser": true
+    "interests": [
+      "Marketing",
+      "Road Trips",
+      "Coffee",
+      "Dogs"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A typical Sunday",
+        "answer": "Slow pour-over coffee, reading 50 pages of fiction, and an evening stroll."
+      },
+      {
+        "question": "Together we could",
+        "answer": "Compete in campus pub trivia and aggressively guess 80s movie soundtracks."
+      }
+    ],
+    "major": "English Literature"
   },
   {
     "id": "coy-26",
@@ -282,8 +807,29 @@
     "bio": "Game developer and pixel artist. Currently creating an indie cozy game. Looking for someone who doesn't mind co-op gaming.",
     "college": "IIIT Delhi",
     "city": "New Delhi",
-    "interests": ["Game Dev", "Pixel Art", "Anime", "Coffee"],
-    "hasLikedUser": false
+    "interests": [
+      "Game Dev",
+      "Pixel Art",
+      "Anime",
+      "Coffee"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "My simple pleasures",
+        "answer": "Iced matcha, acoustic playlists, and spontaneous bookstore visits."
+      },
+      {
+        "question": "Best travel story",
+        "answer": "Missed my train in Gokarna and ended up discovering a hidden cliffside cafe."
+      }
+    ],
+    "major": "Media & Journalism"
   },
   {
     "id": "coy-27",
@@ -293,8 +839,29 @@
     "bio": "Sociology master's student analyzing pop culture trends. Passionate about live theater, feminist literature, and spicy ramen.",
     "college": "TISS Mumbai",
     "city": "Mumbai",
-    "interests": ["Theater", "Sociology", "Ramen", "Indie Films"],
-    "hasLikedUser": true
+    "interests": [
+      "Theater",
+      "Sociology",
+      "Ramen",
+      "Indie Films"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "I get overly excited about",
+        "answer": "Formula 1 qualifying laps and finding the crispiest croissants in town."
+      },
+      {
+        "question": "Two truths and a lie",
+        "answer": "Can solve a Rubik cube in 40s, broke an arm skateboarding, watched 100 films this year."
+      }
+    ],
+    "major": "Psychology"
   },
   {
     "id": "coy-28",
@@ -304,8 +871,29 @@
     "bio": "Financier who spends weekends brewing specialty pour-overs and playing squash. Big fan of dry sarcasm and good aesthetics.",
     "college": "Christ University",
     "city": "Bengaluru",
-    "interests": ["Pour-over Coffee", "Squash", "Finance", "Jazz"],
-    "hasLikedUser": false
+    "interests": [
+      "Pour-over Coffee",
+      "Squash",
+      "Finance",
+      "Jazz"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A boundary of mine",
+        "answer": "No phone calls during dinner; good food deserves full attention."
+      },
+      {
+        "question": "My most irrational fear",
+        "answer": "Stepping on dry crunchy leaves that make zero crunch sound."
+      }
+    ],
+    "major": "Fine Arts"
   },
   {
     "id": "coy-29",
@@ -315,8 +903,29 @@
     "bio": "Graphic design & typography enthusiast. Obsessed with nostalgic 2000s Bollywood songs and Polaroid camera shots.",
     "college": "MIT Institute of Design",
     "city": "Pune",
-    "interests": ["Typography", "Bollywood", "Polaroids", "Baking"],
-    "hasLikedUser": true
+    "interests": [
+      "Typography",
+      "Bollywood",
+      "Polaroids",
+      "Baking"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "The way to win me over",
+        "answer": "Recommend me an album that will ruin my emotional stability for 3 business days."
+      },
+      {
+        "question": "Green flags I look for",
+        "answer": "Being kind to waitstaff and having niche Spotify playlists."
+      }
+    ],
+    "major": "Law & Public Policy"
   },
   {
     "id": "coy-30",
@@ -326,8 +935,29 @@
     "bio": "Full stack engineer & electronic musician. I build quirky open source tools and search for the best biryani wherever I travel.",
     "college": "DTU Delhi",
     "city": "New Delhi",
-    "interests": ["Open Source", "Biryani", "Electronic Music", "Gym"],
-    "hasLikedUser": false
+    "interests": [
+      "Open Source",
+      "Biryani",
+      "Electronic Music",
+      "Gym"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "A typical Sunday",
+        "answer": "Slow pour-over coffee, reading 50 pages of fiction, and an evening stroll."
+      },
+      {
+        "question": "Together we could",
+        "answer": "Compete in campus pub trivia and aggressively guess 80s movie soundtracks."
+      }
+    ],
+    "major": "Business Administration"
   },
   {
     "id": "coy-31",
@@ -337,8 +967,29 @@
     "bio": "Interior architecture student. Transforming mundane spaces into warm aesthetics. Let's trade favorite comfort movies.",
     "college": "Sushant University",
     "city": "Gurugram",
-    "interests": ["Interior Design", "Aesthetics", "Comfort Movies", "Ceramics"],
-    "hasLikedUser": true
+    "interests": [
+      "Interior Design",
+      "Aesthetics",
+      "Comfort Movies",
+      "Ceramics"
+    ],
+    "hasLikedUser": true,
+    "photos": [
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "My simple pleasures",
+        "answer": "Iced matcha, acoustic playlists, and spontaneous bookstore visits."
+      },
+      {
+        "question": "Best travel story",
+        "answer": "Missed my train in Gokarna and ended up discovering a hidden cliffside cafe."
+      }
+    ],
+    "major": "Architecture & Design"
   },
   {
     "id": "coy-32",
@@ -348,7 +999,28 @@
     "bio": "Aerospace engineer working on drone telemetry. Weekend calisthenics athlete and passionate filter coffee connoisseur.",
     "college": "PES University",
     "city": "Bengaluru",
-    "interests": ["Drones", "Calisthenics", "Filter Coffee", "Board Games"],
-    "hasLikedUser": false
+    "interests": [
+      "Drones",
+      "Calisthenics",
+      "Filter Coffee",
+      "Board Games"
+    ],
+    "hasLikedUser": false,
+    "photos": [
+      "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
+    ],
+    "prompts": [
+      {
+        "question": "I get overly excited about",
+        "answer": "Formula 1 qualifying laps and finding the crispiest croissants in town."
+      },
+      {
+        "question": "Two truths and a lie",
+        "answer": "Can solve a Rubik cube in 40s, broke an arm skateboarding, watched 100 films this year."
+      }
+    ],
+    "major": "Economics & Finance"
   }
 ]

@@ -8,6 +8,7 @@ import { MatchModal } from '@/components/MatchModal';
 import { MatchesTab } from '@/components/MatchesTab';
 import { HomeTab } from '@/components/HomeTab';
 import { EmptyFeedState } from '@/components/EmptyFeedState';
+import { ProfileDetailModal } from '@/components/ProfileDetailModal';
 import { Profile } from '@/lib/db';
 import { Sparkles, Layers } from 'lucide-react';
 
@@ -19,6 +20,8 @@ export default function CoyDiscoverApp() {
   const [isResetting, setIsResetting] = useState(false);
   const [matchedProfile, setMatchedProfile] = useState<Omit<Profile, 'hasLikedUser'> | null>(null);
   const [buttonTrigger, setButtonTrigger] = useState<'like' | 'pass' | null>(null);
+  const [selectedProfileForDetails, setSelectedProfileForDetails] = useState<Omit<Profile, 'hasLikedUser'> | null>(null);
+  const [historyCount, setHistoryCount] = useState(0);
 
   const loadData = useCallback(async () => {
     try {
@@ -54,6 +57,7 @@ export default function CoyDiscoverApp() {
     const currentProfile = feed[0];
 
     setFeed((prev) => prev.slice(1));
+    setHistoryCount((prev) => prev + 1);
     setButtonTrigger(null);
 
     try {
@@ -77,6 +81,20 @@ export default function CoyDiscoverApp() {
     }
   };
 
+  const handleRewind = async () => {
+    try {
+      const res = await fetch('/api/undo', { method: 'POST' });
+      const data = await res.json();
+      if (data.success && data.profile) {
+        setFeed((prev) => [data.profile, ...prev.filter((p) => p.id !== data.profile.id)]);
+        setMatches((prev) => prev.filter((m) => m.id !== data.profile.id));
+        setHistoryCount((prev) => Math.max(0, prev - 1));
+      }
+    } catch (err) {
+      console.error('Failed to rewind swipe:', err);
+    }
+  };
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (activeTab !== 'discover' || feed.length === 0 || matchedProfile) return;
@@ -87,6 +105,12 @@ export default function CoyDiscoverApp() {
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         setButtonTrigger('like');
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSelectedProfileForDetails(feed[0]);
+      } else if (e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        handleRewind();
       }
     };
 
@@ -98,6 +122,7 @@ export default function CoyDiscoverApp() {
     try {
       setIsResetting(true);
       await fetch('/api/reset', { method: 'POST' });
+      setHistoryCount(0);
       await loadData();
     } catch (err) {
       console.error('Failed to reset demo:', err);
@@ -116,7 +141,7 @@ export default function CoyDiscoverApp() {
         isResetting={isResetting}
       />
 
-      <div className="w-full flex-1 flex flex-col items-center justify-center relative overflow-hidden py-2 px-3">
+      <div className="w-full flex-1 flex flex-col items-center justify-center relative overflow-hidden py-1 px-3">
         {loading ? (
           <div className="flex flex-col items-center gap-3 text-slate-400">
             <div className="w-10 h-10 border-3 border-rose-500/20 border-t-rose-500 rounded-full animate-spin" />
@@ -130,9 +155,9 @@ export default function CoyDiscoverApp() {
             onGoToDiscover={() => setActiveTab('discover')}
           />
         ) : (
-          <div className="w-full max-w-sm flex-1 flex flex-col justify-between items-center h-full max-h-[640px]">
-            <div className="w-full flex items-center justify-between px-2 mb-2 text-xs text-slate-300">
-              <div className="flex items-center gap-1.5 font-medium">
+          <div className="w-full max-w-sm flex-1 flex flex-col justify-between items-center h-full max-h-[660px]">
+            <div className="w-full flex items-center justify-between px-2 mb-1.5 text-xs text-slate-300">
+              <div className="flex items-center gap-1.5 font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-rose-400" />
                 <span>Campus Discovery</span>
               </div>
@@ -144,7 +169,7 @@ export default function CoyDiscoverApp() {
               )}
             </div>
 
-            <div className="relative w-full aspect-[3/4.2] max-h-[500px]">
+            <div className="relative w-full aspect-[3/4.4] max-h-[510px]">
               {feed.length === 0 ? (
                 <EmptyFeedState
                   onReset={handleReset}
@@ -155,11 +180,13 @@ export default function CoyDiscoverApp() {
               ) : (
                 <>
                   {feed.length > 1 && (
-                    <div className="absolute inset-0 scale-[0.95] translate-y-2 opacity-60 rounded-3xl overflow-hidden pointer-events-none transition-all duration-200">
+                    <div className="absolute inset-0 scale-[0.98] translate-y-1 rounded-3xl overflow-hidden pointer-events-none transition-all duration-200">
                       <SwipeCard
+                        key={feed[1].id}
                         profile={feed[1]}
                         onSwipe={() => {}}
                         isFront={false}
+                        onOpenDetails={() => {}}
                       />
                     </div>
                   )}
@@ -171,6 +198,7 @@ export default function CoyDiscoverApp() {
                     isFront={true}
                     triggerSwipe={buttonTrigger}
                     onSwipeAnimationEnd={() => setButtonTrigger(null)}
+                    onOpenDetails={(p) => setSelectedProfileForDetails(p)}
                   />
                 </>
               )}
@@ -180,13 +208,28 @@ export default function CoyDiscoverApp() {
               <SwipeButtons
                 onPass={() => setButtonTrigger('pass')}
                 onLike={() => setButtonTrigger('like')}
-                onInfo={() => {}}
+                onInfo={() => setSelectedProfileForDetails(feed[0])}
+                onRewind={handleRewind}
+                canRewind={historyCount > 0}
                 disabled={Boolean(buttonTrigger)}
               />
             )}
           </div>
         )}
       </div>
+
+      <ProfileDetailModal
+        profile={selectedProfileForDetails}
+        onClose={() => setSelectedProfileForDetails(null)}
+        onPass={() => {
+          setSelectedProfileForDetails(null);
+          setButtonTrigger('pass');
+        }}
+        onLike={() => {
+          setSelectedProfileForDetails(null);
+          setButtonTrigger('like');
+        }}
+      />
 
       <MatchModal
         matchedProfile={matchedProfile}

@@ -1,14 +1,22 @@
 import fs from 'fs';
 import path from 'path';
 
+export interface Prompt {
+  question: string;
+  answer: string;
+}
+
 export interface Profile {
   id: string;
   name: string;
   age: number;
   photo: string;
+  photos?: string[];
   bio: string;
   college: string;
   city: string;
+  major?: string;
+  prompts?: Prompt[];
   interests: string[];
   hasLikedUser: boolean;
 }
@@ -19,9 +27,19 @@ export interface SwipeRecord {
   timestamp: string;
 }
 
+export interface Crush {
+  id: string;
+  name: string;
+  contact: string;
+  type: 'phone' | 'email';
+  createdAt: string;
+}
+
 export interface UserState {
   swipes: Record<string, SwipeRecord>;
   matches: string[];
+  crushes: Crush[];
+  history: string[];
 }
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -36,7 +54,9 @@ function ensureDataFiles() {
   if (!fs.existsSync(DB_FILE)) {
     const initialState: UserState = {
       swipes: {},
-      matches: []
+      matches: [],
+      crushes: [],
+      history: []
     };
     fs.writeFileSync(DB_FILE, JSON.stringify(initialState, null, 2), 'utf-8');
   }
@@ -55,9 +75,12 @@ export function getUserState(): UserState {
   ensureDataFiles();
   try {
     const content = fs.readFileSync(DB_FILE, 'utf-8');
-    return JSON.parse(content) as UserState;
+    const state = JSON.parse(content) as UserState;
+    if (!state.crushes) state.crushes = [];
+    if (!state.history) state.history = [];
+    return state;
   } catch (err) {
-    const defaultState: UserState = { swipes: {}, matches: [] };
+    const defaultState: UserState = { swipes: {}, matches: [], crushes: [], history: [] };
     fs.writeFileSync(DB_FILE, JSON.stringify(defaultState, null, 2), 'utf-8');
     return defaultState;
   }
@@ -75,7 +98,10 @@ export function getFeedProfiles(): Omit<Profile, 'hasLikedUser'>[] {
 
   return all
     .filter((profile) => !swipedIds.has(profile.id))
-    .map(({ hasLikedUser, ...safeProfile }) => safeProfile);
+    .map(({ hasLikedUser, ...safeProfile }) => ({
+      ...safeProfile,
+      photos: safeProfile.photos && safeProfile.photos.length > 0 ? safeProfile.photos : [safeProfile.photo]
+    }));
 }
 
 export function recordSwipe(profileId: string, action: 'like' | 'pass'): {
@@ -96,6 +122,9 @@ export function recordSwipe(profileId: string, action: 'like' | 'pass'): {
     timestamp: new Date().toISOString()
   };
 
+  if (!state.history) state.history = [];
+  state.history.push(profileId);
+
   let isMatch = false;
   if (action === 'like' && target.hasLikedUser) {
     isMatch = true;
@@ -110,7 +139,40 @@ export function recordSwipe(profileId: string, action: 'like' | 'pass'): {
 
   return {
     match: isMatch,
-    profile: isMatch ? safeTarget : undefined
+    profile: isMatch ? {
+      ...safeTarget,
+      photos: safeTarget.photos && safeTarget.photos.length > 0 ? safeTarget.photos : [safeTarget.photo]
+    } : undefined
+  };
+}
+
+export function undoLastSwipe(): {
+  success: boolean;
+  profileId?: string;
+  profile?: Omit<Profile, 'hasLikedUser'>;
+} {
+  const state = getUserState();
+  if (!state.history || state.history.length === 0) {
+    return { success: false };
+  }
+
+  const lastId = state.history.pop()!;
+  delete state.swipes[lastId];
+  state.matches = state.matches.filter((m) => m !== lastId);
+  saveUserState(state);
+
+  const all = getAllProfiles();
+  const profile = all.find((p) => p.id === lastId);
+  if (!profile) return { success: true, profileId: lastId };
+
+  const { hasLikedUser, ...safeProfile } = profile;
+  return {
+    success: true,
+    profileId: lastId,
+    profile: {
+      ...safeProfile,
+      photos: safeProfile.photos && safeProfile.photos.length > 0 ? safeProfile.photos : [safeProfile.photo]
+    }
   };
 }
 
@@ -121,13 +183,51 @@ export function getMutualMatches(): Omit<Profile, 'hasLikedUser'>[] {
 
   return all
     .filter((p) => matchSet.has(p.id))
-    .map(({ hasLikedUser, ...safeProfile }) => safeProfile);
+    .map(({ hasLikedUser, ...safeProfile }) => ({
+      ...safeProfile,
+      photos: safeProfile.photos && safeProfile.photos.length > 0 ? safeProfile.photos : [safeProfile.photo]
+    }));
+}
+
+export function getCrushes(): Crush[] {
+  const state = getUserState();
+  return state.crushes || [];
+}
+
+export function addCrush(name: string, contact: string, type: 'phone' | 'email'): {
+  success: boolean;
+  crush: Crush;
+} {
+  const state = getUserState();
+  if (!state.crushes) state.crushes = [];
+
+  const newCrush: Crush = {
+    id: `crush-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+    name: name.trim() || 'Secret Crush',
+    contact: contact.trim(),
+    type,
+    createdAt: new Date().toISOString()
+  };
+
+  state.crushes.push(newCrush);
+  saveUserState(state);
+  return { success: true, crush: newCrush };
+}
+
+export function removeCrush(id: string): { success: boolean } {
+  const state = getUserState();
+  if (!state.crushes) return { success: false };
+  state.crushes = state.crushes.filter((c) => c.id !== id);
+  saveUserState(state);
+  return { success: true };
 }
 
 export function resetDemo(): void {
   const initialState: UserState = {
     swipes: {},
-    matches: []
+    matches: [],
+    crushes: [],
+    history: []
   };
   saveUserState(initialState);
 }
