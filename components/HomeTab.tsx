@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Heart, Lock, UserPlus, Sparkles, ArrowRight, ShieldCheck, Share2 } from 'lucide-react';
+import { Lock, UserPlus, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 
 interface HomeTabProps {
   onGoToDiscover: () => void;
@@ -10,7 +10,6 @@ interface HomeTabProps {
 export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
   return (
     <div className="w-full max-w-md mx-auto flex-1 flex flex-col px-4 py-2 text-left pb-6">
-      {/* Intro Header */}
       <div className="mb-5">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-rose-400 text-xs font-semibold mb-2">
           <ShieldCheck className="w-3.5 h-3.5" />
@@ -24,9 +23,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
         </p>
       </div>
 
-      {/* Secret Slots Mockup */}
       <div className="flex flex-col gap-2.5 mb-6">
-        {/* Slot 1 */}
         <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400">
@@ -42,7 +39,6 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
           </span>
         </div>
 
-        {/* Slot 2 */}
         <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400">
@@ -58,7 +54,6 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
           </span>
         </div>
 
-        {/* Slot 3: Empty */}
         <div className="p-3.5 rounded-2xl bg-slate-900/50 border border-dashed border-slate-700/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-slate-800/60 flex items-center justify-center text-slate-500">
@@ -75,7 +70,6 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
         </div>
       </div>
 
-      {/* Banner pointing to the Discover Feature */}
       <div className="mt-auto p-4 rounded-2xl bg-gradient-to-br from-rose-950/40 via-slate-900 to-slate-900 border border-rose-500/30 shadow-lg">
         <div className="flex items-center gap-2 text-rose-400 font-bold text-xs uppercase tracking-wider mb-1">
           <Sparkles className="w-4 h-4" />

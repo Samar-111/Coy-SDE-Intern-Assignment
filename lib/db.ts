@@ -21,7 +21,7 @@ export interface SwipeRecord {
 
 export interface UserState {
   swipes: Record<string, SwipeRecord>;
-  matches: string[]; // profileIds of mutual matches
+  matches: string[];
 }
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -68,10 +68,6 @@ export function saveUserState(state: UserState): void {
   fs.writeFileSync(DB_FILE, JSON.stringify(state, null, 2), 'utf-8');
 }
 
-/**
- * Returns profiles that the user has NOT swiped on yet.
- * Never reveals who has liked the user (hasLikedUser is stripped out for safety).
- */
 export function getFeedProfiles(): Omit<Profile, 'hasLikedUser'>[] {
   const all = getAllProfiles();
   const state = getUserState();
@@ -82,11 +78,6 @@ export function getFeedProfiles(): Omit<Profile, 'hasLikedUser'>[] {
     .map(({ hasLikedUser, ...safeProfile }) => safeProfile);
 }
 
-/**
- * Records a swipe (like or pass).
- * If action is 'like' and the profile has already liked the user,
- * it creates a mutual match!
- */
 export function recordSwipe(profileId: string, action: 'like' | 'pass'): {
   match: boolean;
   profile?: Omit<Profile, 'hasLikedUser'>;
@@ -123,10 +114,6 @@ export function recordSwipe(profileId: string, action: 'like' | 'pass'): {
   };
 }
 
-/**
- * Returns all mutual matches.
- * Note: Only profiles where action is 'like' and hasLikedUser is true will ever be returned.
- */
 export function getMutualMatches(): Omit<Profile, 'hasLikedUser'>[] {
   const all = getAllProfiles();
   const state = getUserState();
@@ -137,9 +124,6 @@ export function getMutualMatches(): Omit<Profile, 'hasLikedUser'>[] {
     .map(({ hasLikedUser, ...safeProfile }) => safeProfile);
 }
 
-/**
- * Resets swipes and matches for testing/demoing.
- */
 export function resetDemo(): void {
   const initialState: UserState = {
     swipes: {},

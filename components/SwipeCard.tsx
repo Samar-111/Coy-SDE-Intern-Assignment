@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { MapPin, GraduationCap, Info, Heart, X, Sparkles, CheckCircle2 } from 'lucide-react';
+import { MapPin, GraduationCap, Info } from 'lucide-react';
 import { Profile } from '@/lib/db';
 
 interface SwipeCardProps {
@@ -30,7 +30,6 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
   const startPos = useRef({ x: 0, y: 0 });
   const cardRef = useRef<HTMLDivElement>(null);
 
-  // External trigger (from desktop button clicks or keyboard shortcuts)
   useEffect(() => {
     if (triggerSwipe && isFront && !swipeExit) {
       setSwipeExit(triggerSwipe);
@@ -42,7 +41,6 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
     }
   }, [triggerSwipe, isFront, swipeExit, onSwipe, onSwipeAnimationEnd]);
 
-  // Pointer Down (Mouse or Touch)
   const handlePointerDown = (e: React.PointerEvent) => {
     if (!isFront || swipeExit) return;
     setIsDragging(true);
@@ -52,15 +50,13 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
     }
   };
 
-  // Pointer Move
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDragging || !isFront || swipeExit) return;
     const dx = e.clientX - startPos.current.x;
-    const dy = (e.clientY - startPos.current.y) * 0.4; // Dampened vertical movement
+    const dy = (e.clientY - startPos.current.y) * 0.4;
     setDragOffset({ x: dx, y: dy });
   };
 
-  // Pointer Up / Cancel
   const handlePointerUp = (e: React.PointerEvent) => {
     if (!isDragging || !isFront || swipeExit) return;
     setIsDragging(false);
@@ -73,26 +69,22 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
 
     const SWIPE_THRESHOLD = 90;
     if (dragOffset.x > SWIPE_THRESHOLD) {
-      // Swiped Right -> Like
       setSwipeExit('like');
       setTimeout(() => {
         onSwipe('like');
         if (onSwipeAnimationEnd) onSwipeAnimationEnd();
       }, 250);
     } else if (dragOffset.x < -SWIPE_THRESHOLD) {
-      // Swiped Left -> Pass
       setSwipeExit('pass');
       setTimeout(() => {
         onSwipe('pass');
         if (onSwipeAnimationEnd) onSwipeAnimationEnd();
       }, 250);
     } else {
-      // Snap back smoothly
       setDragOffset({ x: 0, y: 0 });
     }
   };
 
-  // Card dynamics calculations
   const rotation = (dragOffset.x / 250) * 14;
   const likeOpacity = Math.min(Math.max((dragOffset.x - 15) / 80, 0), 1);
   const nopeOpacity = Math.min(Math.max((-dragOffset.x - 15) / 80, 0), 1);
@@ -128,7 +120,6 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         isFront ? 'z-20' : 'z-10 pointer-events-none'
       }`}
     >
-      {/* Background Image with shimmer loading placeholder */}
       <div className="absolute inset-0 bg-slate-800">
         <img
           src={profile.photo}
@@ -141,11 +132,9 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         />
       </div>
 
-      {/* Cinematic Vignette Gradients */}
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent pointer-events-none" />
       <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-slate-950/60 to-transparent pointer-events-none" />
 
-      {/* LIKE BADGE STAMP */}
       <div
         style={{ opacity: swipeExit === 'like' ? 1 : likeOpacity }}
         className="absolute top-8 left-7 border-4 border-emerald-400 bg-emerald-500/20 backdrop-blur-sm text-emerald-300 font-black text-2xl tracking-widest px-4 py-1.5 rounded-xl uppercase rotate-[-16deg] pointer-events-none shadow-lg z-30 transition-opacity"
@@ -153,7 +142,6 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         LIKE
       </div>
 
-      {/* NOPE BADGE STAMP */}
       <div
         style={{ opacity: swipeExit === 'pass' ? 1 : nopeOpacity }}
         className="absolute top-8 right-7 border-4 border-rose-500 bg-rose-500/20 backdrop-blur-sm text-rose-400 font-black text-2xl tracking-widest px-4 py-1.5 rounded-xl uppercase rotate-[16deg] pointer-events-none shadow-lg z-30 transition-opacity"
@@ -161,9 +149,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         PASS
       </div>
 
-      {/* Bottom Profile Details */}
       <div className="absolute bottom-0 inset-x-0 p-5 text-white z-20 flex flex-col justify-end">
-        {/* Name and Age */}
         <div className="flex items-center justify-between mb-1.5">
           <div className="flex items-baseline gap-2">
             <h2 className="text-2xl font-bold tracking-tight text-white">{profile.name}</h2>
@@ -183,7 +169,6 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
           </button>
         </div>
 
-        {/* College & Location tags */}
         <div className="flex flex-wrap items-center gap-2 mb-2.5 text-xs text-slate-300">
           <div className="flex items-center gap-1 bg-slate-900/80 border border-slate-700/70 px-2.5 py-1 rounded-full backdrop-blur-md shadow-sm">
             <GraduationCap className="w-3.5 h-3.5 text-rose-400 shrink-0" />
@@ -195,12 +180,10 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
           </div>
         </div>
 
-        {/* Bio */}
         <p className={`text-sm text-slate-200 leading-snug mb-3 drop-shadow ${showFullBio ? '' : 'line-clamp-2'}`}>
           {profile.bio}
         </p>
 
-        {/* Interests Pills */}
         <div className="flex flex-wrap gap-1.5">
           {profile.interests.map((interest, idx) => (
             <span

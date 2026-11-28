@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { X, Heart, Info, ArrowLeft, ArrowRight } from 'lucide-react';
+import { X, Heart, Info } from 'lucide-react';
 
 interface SwipeButtonsProps {
   onPass: () => void;
@@ -18,9 +18,7 @@ export const SwipeButtons: React.FC<SwipeButtonsProps> = ({
 }) => {
   return (
     <div className="w-full max-w-sm mx-auto flex flex-col items-center gap-2 pt-3 pb-1 select-none">
-      {/* Action Buttons Row */}
       <div className="flex items-center justify-center gap-6">
-        {/* Pass Button */}
         <button
           type="button"
           onClick={onPass}
@@ -32,7 +30,6 @@ export const SwipeButtons: React.FC<SwipeButtonsProps> = ({
           <span className="sr-only">Pass</span>
         </button>
 
-        {/* Info / Bio Button */}
         <button
           type="button"
           onClick={onInfo}
@@ -44,7 +41,6 @@ export const SwipeButtons: React.FC<SwipeButtonsProps> = ({
           <span className="sr-only">Info</span>
         </button>
 
-        {/* Like Button */}
         <button
           type="button"
           onClick={onLike}
@@ -57,7 +53,6 @@ export const SwipeButtons: React.FC<SwipeButtonsProps> = ({
         </button>
       </div>
 
-      {/* Keyboard Shortcuts Hint Bar */}
       <div className="hidden sm:flex items-center gap-4 text-[11px] text-slate-300 pt-1">
         <span className="flex items-center gap-1">
           <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-slate-300">←</kbd> Pass

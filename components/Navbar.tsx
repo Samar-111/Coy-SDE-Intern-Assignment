@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Sparkles, Heart, Compass, MessageCircle, Home, RotateCcw } from 'lucide-react';
+import { Heart, Compass, MessageCircle, Home, RotateCcw } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: 'home' | 'discover' | 'matches';
@@ -20,7 +20,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   return (
     <header className="w-full max-w-md mx-auto px-4 pt-3 pb-2 flex items-center justify-between z-30">
-      {/* Brand */}
       <div className="flex items-center gap-2">
         <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-pink-400 flex items-center justify-center shadow-lg shadow-rose-500/30">
           <Heart className="w-4 h-4 text-white fill-white animate-pulse" />
@@ -32,7 +31,6 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Pill Segmented Controls */}
       <div className="flex items-center bg-slate-900/90 border border-slate-800/80 p-1 rounded-full shadow-inner backdrop-blur-md">
         <button
           onClick={() => setActiveTab('home')}
@@ -77,7 +75,6 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
       </div>
 
-      {/* Reset button */}
       <button
         onClick={onReset}
         disabled={isResetting}
