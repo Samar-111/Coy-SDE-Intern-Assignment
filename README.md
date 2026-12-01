@@ -2,6 +2,7 @@
 
 A standalone mobile-first web app implementing Coy's secret crush slots and a swipe-based **Discover** tab with double-blind matching.
 
+**Live Link:** https://coy-sde-intern-assignment-ccbx.onrender.com/  
 **Stack:** Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, JSON file persistence (`data/db.json`).
 
 ---
