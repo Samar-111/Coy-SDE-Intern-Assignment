@@ -51,12 +51,8 @@ export default function CoyDiscoverApp() {
     loadData();
   }, [loadData]);
 
-  const handleSwipe = async (action: 'like' | 'pass') => {
-    if (feed.length === 0) return;
-
-    const currentProfile = feed[0];
-
-    setFeed((prev) => prev.slice(1));
+  const handleSwipe = useCallback(async (profileId: string, action: 'like' | 'pass') => {
+    setFeed((prev) => prev.filter((p) => p.id !== profileId));
     setHistoryCount((prev) => prev + 1);
     setButtonTrigger(null);
 
@@ -65,7 +61,7 @@ export default function CoyDiscoverApp() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          profileId: currentProfile.id,
+          profileId,
           action,
         }),
       });
@@ -74,14 +70,14 @@ export default function CoyDiscoverApp() {
 
       if (data.success && data.match && data.profile) {
         setMatchedProfile(data.profile);
-        setMatches((prev) => [data.profile, ...prev]);
+        setMatches((prev) => [data.profile, ...prev.filter((m) => m.id !== data.profile.id)]);
       }
     } catch (err) {
       console.error('Error recording swipe:', err);
     }
-  };
+  }, []);
 
-  const handleRewind = async () => {
+  const handleRewind = useCallback(async () => {
     try {
       const res = await fetch('/api/undo', { method: 'POST' });
       const data = await res.json();
@@ -93,11 +89,15 @@ export default function CoyDiscoverApp() {
     } catch (err) {
       console.error('Failed to rewind swipe:', err);
     }
-  };
+  }, []);
+
+  const handleSwipeAnimationEnd = useCallback(() => {
+    setButtonTrigger(null);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (activeTab !== 'discover' || feed.length === 0 || matchedProfile) return;
+      if (activeTab !== 'discover' || feed.length === 0 || matchedProfile || selectedProfileForDetails || buttonTrigger) return;
 
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
@@ -116,13 +116,14 @@ export default function CoyDiscoverApp() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeTab, feed, matchedProfile]);
+  }, [activeTab, feed, matchedProfile, selectedProfileForDetails, buttonTrigger, handleRewind]);
 
   const handleReset = async () => {
     try {
       setIsResetting(true);
       await fetch('/api/reset', { method: 'POST' });
       setHistoryCount(0);
+      setButtonTrigger(null);
       await loadData();
     } catch (err) {
       console.error('Failed to reset demo:', err);
@@ -144,7 +145,7 @@ export default function CoyDiscoverApp() {
       <div className="w-full flex-1 flex flex-col items-center justify-center relative overflow-hidden py-1 px-3">
         {loading ? (
           <div className="flex flex-col items-center gap-3 text-slate-400">
-            <div className="w-10 h-10 border-3 border-rose-500/20 border-t-rose-500 rounded-full animate-spin" />
+            <div className="w-10 h-10 border-[3px] border-rose-500/20 border-t-rose-500 rounded-full animate-spin" />
             <span className="text-xs font-medium">Loading discovery feed...</span>
           </div>
         ) : activeTab === 'home' ? (
@@ -197,7 +198,7 @@ export default function CoyDiscoverApp() {
                     onSwipe={handleSwipe}
                     isFront={true}
                     triggerSwipe={buttonTrigger}
-                    onSwipeAnimationEnd={() => setButtonTrigger(null)}
+                    onSwipeAnimationEnd={handleSwipeAnimationEnd}
                     onOpenDetails={(p) => setSelectedProfileForDetails(p)}
                   />
                 </>

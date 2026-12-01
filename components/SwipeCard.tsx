@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { MapPin, GraduationCap, ChevronUp, Sparkles, BookOpen } from 'lucide-react';
+import { MapPin, GraduationCap, ChevronUp } from 'lucide-react';
 import { Profile } from '@/lib/db';
 
 interface SwipeCardProps {
   profile: Omit<Profile, 'hasLikedUser'>;
-  onSwipe: (action: 'like' | 'pass') => void;
+  onSwipe: (profileId: string, action: 'like' | 'pass') => void;
   isFront: boolean;
   triggerSwipe?: 'like' | 'pass' | null;
   onSwipeAnimationEnd?: () => void;
@@ -28,23 +28,40 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
 
   const startPos = useRef({ x: 0, y: 0 });
   const hasMoved = useRef(false);
+  const isExitingRef = useRef(false);
   const cardRef = useRef<HTMLDivElement>(null);
+
+  const onSwipeRef = useRef(onSwipe);
+  const onSwipeAnimationEndRef = useRef(onSwipeAnimationEnd);
+
+  useEffect(() => {
+    onSwipeRef.current = onSwipe;
+    onSwipeAnimationEndRef.current = onSwipeAnimationEnd;
+  });
 
   const photos = profile.photos && profile.photos.length > 0 ? profile.photos : [profile.photo];
 
   useEffect(() => {
-    if (triggerSwipe && isFront && !swipeExit) {
-      setSwipeExit(triggerSwipe);
-      const timer = setTimeout(() => {
-        onSwipe(triggerSwipe);
-        if (onSwipeAnimationEnd) onSwipeAnimationEnd();
-      }, 280);
-      return () => clearTimeout(timer);
-    }
-  }, [triggerSwipe, isFront, swipeExit, onSwipe, onSwipeAnimationEnd]);
+    if (!triggerSwipe || !isFront || isExitingRef.current) return;
+
+    isExitingRef.current = true;
+    setSwipeExit(triggerSwipe);
+
+    const timer = setTimeout(() => {
+      onSwipeRef.current(profile.id, triggerSwipe);
+      if (onSwipeAnimationEndRef.current) {
+        onSwipeAnimationEndRef.current();
+      }
+    }, 260);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [triggerSwipe, isFront, profile.id]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
-    if (!isFront || swipeExit) return;
+    if (!isFront || isExitingRef.current) return;
+    if ((e.target as HTMLElement).closest('button')) return;
     setIsDragging(true);
     hasMoved.current = false;
     startPos.current = { x: e.clientX, y: e.clientY };
@@ -54,7 +71,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDragging || !isFront || swipeExit) return;
+    if (!isDragging || !isFront || isExitingRef.current) return;
     const dx = e.clientX - startPos.current.x;
     const dy = (e.clientY - startPos.current.y) * 0.35;
     if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
@@ -64,7 +81,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
   };
 
   const handlePointerUp = (e: React.PointerEvent) => {
-    if (!isDragging || !isFront || swipeExit) return;
+    if (!isDragging || !isFront || isExitingRef.current) return;
     setIsDragging(false);
 
     try {
@@ -75,16 +92,18 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
 
     const SWIPE_THRESHOLD = 85;
     if (dragOffset.x > SWIPE_THRESHOLD) {
+      isExitingRef.current = true;
       setSwipeExit('like');
       setTimeout(() => {
-        onSwipe('like');
-        if (onSwipeAnimationEnd) onSwipeAnimationEnd();
+        onSwipeRef.current(profile.id, 'like');
+        if (onSwipeAnimationEndRef.current) onSwipeAnimationEndRef.current();
       }, 240);
     } else if (dragOffset.x < -SWIPE_THRESHOLD) {
+      isExitingRef.current = true;
       setSwipeExit('pass');
       setTimeout(() => {
-        onSwipe('pass');
-        if (onSwipeAnimationEnd) onSwipeAnimationEnd();
+        onSwipeRef.current(profile.id, 'pass');
+        if (onSwipeAnimationEndRef.current) onSwipeAnimationEndRef.current();
       }, 240);
     } else {
       setDragOffset({ x: 0, y: 0 });
@@ -92,7 +111,8 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
   };
 
   const handlePhotoTap = (e: React.MouseEvent) => {
-    if (hasMoved.current) return;
+    if (hasMoved.current || isExitingRef.current) return;
+    if ((e.target as HTMLElement).closest('button')) return;
     if (!cardRef.current) return;
 
     const rect = cardRef.current.getBoundingClientRect();
@@ -169,14 +189,14 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
 
       <div
         style={{ opacity: swipeExit === 'like' ? 1 : likeOpacity }}
-        className="absolute top-7 left-6 border-3 border-emerald-400 bg-emerald-500/25 backdrop-blur-md text-emerald-300 font-black text-xl tracking-wider px-3.5 py-1 rounded-xl uppercase rotate-[-14deg] pointer-events-none shadow-lg z-30 transition-opacity"
+        className="absolute top-7 left-6 border-[3px] border-emerald-400 bg-emerald-500/25 backdrop-blur-md text-emerald-300 font-black text-xl tracking-wider px-3.5 py-1 rounded-xl uppercase rotate-[-14deg] pointer-events-none shadow-lg z-30 transition-opacity"
       >
         LIKE
       </div>
 
       <div
         style={{ opacity: swipeExit === 'pass' ? 1 : nopeOpacity }}
-        className="absolute top-7 right-6 border-3 border-rose-500 bg-rose-500/25 backdrop-blur-md text-rose-400 font-black text-xl tracking-wider px-3.5 py-1 rounded-xl uppercase rotate-[14deg] pointer-events-none shadow-lg z-30 transition-opacity"
+        className="absolute top-7 right-6 border-[3px] border-rose-500 bg-rose-500/25 backdrop-blur-md text-rose-400 font-black text-xl tracking-wider px-3.5 py-1 rounded-xl uppercase rotate-[14deg] pointer-events-none shadow-lg z-30 transition-opacity"
       >
         PASS
       </div>
