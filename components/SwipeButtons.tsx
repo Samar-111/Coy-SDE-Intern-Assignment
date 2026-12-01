@@ -1,12 +1,11 @@
 'use client';
 
 import React from 'react';
-import { X, Heart, Info, RotateCcw } from 'lucide-react';
+import { X, Heart, RotateCcw } from 'lucide-react';
 
 interface SwipeButtonsProps {
   onPass: () => void;
   onLike: () => void;
-  onInfo: () => void;
   onRewind: () => void;
   canRewind?: boolean;
   disabled?: boolean;
@@ -15,76 +14,44 @@ interface SwipeButtonsProps {
 export const SwipeButtons: React.FC<SwipeButtonsProps> = ({
   onPass,
   onLike,
-  onInfo,
   onRewind,
   canRewind = true,
   disabled = false,
 }) => {
   return (
-    <div className="w-full max-w-sm mx-auto flex flex-col items-center gap-1.5 pt-2 pb-0.5 select-none">
-      <div className="flex items-center justify-center gap-4 sm:gap-5">
-        <button
-          type="button"
-          onClick={onRewind}
-          disabled={disabled || !canRewind}
-          className="group relative w-11 h-11 rounded-full bg-slate-900 border border-slate-700/80 hover:border-amber-500/80 text-amber-400 flex items-center justify-center shadow-md active:scale-90 transition-all duration-150 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-          title="Rewind / Undo Last Swipe (Z)"
-        >
-          <RotateCcw className="w-5 h-5 group-hover:-rotate-45 transition-transform" />
-          <span className="sr-only">Rewind</span>
-        </button>
+    <div className="w-full flex items-center justify-center gap-5 pt-3 pb-1 select-none">
+      <button
+        type="button"
+        onClick={onRewind}
+        disabled={disabled || !canRewind}
+        className="group w-11 h-11 rounded-full bg-white border border-[#eae3db] text-amber-500 flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(24,22,21,0.1)] hover:shadow-md hover:-translate-y-0.5 active:scale-90 transition-all duration-200 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+        title="Undo last swipe"
+        aria-label="Undo last swipe"
+      >
+        <RotateCcw className="w-4 h-4 group-hover:-rotate-45 transition-transform duration-200" />
+      </button>
 
-        <button
-          type="button"
-          onClick={onPass}
-          disabled={disabled}
-          className="group relative w-14 h-14 rounded-full bg-slate-900 border-2 border-slate-700/90 hover:border-rose-500 text-rose-500 flex items-center justify-center shadow-lg hover:shadow-rose-500/20 active:scale-90 transition-all duration-150 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
-          title="Pass (Left Arrow or Swipe Left)"
-        >
-          <X className="w-7 h-7 stroke-[2.5] group-hover:scale-110 transition-transform" />
-          <span className="sr-only">Pass</span>
-        </button>
+      <button
+        type="button"
+        onClick={onPass}
+        disabled={disabled}
+        className="group w-16 h-16 rounded-full bg-white border border-[#eae3db] text-[#ff385c] flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(24,22,21,0.14)] hover:shadow-[0_14px_28px_-6px_rgba(255,56,92,0.22)] hover:-translate-y-0.5 active:scale-90 transition-all duration-200 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+        title="Pass"
+        aria-label="Pass"
+      >
+        <X className="w-7 h-7 stroke-[2.5] group-hover:scale-110 transition-transform duration-200" />
+      </button>
 
-        <button
-          type="button"
-          onClick={onInfo}
-          disabled={disabled}
-          className="group relative w-11 h-11 rounded-full bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-300 flex items-center justify-center shadow-md active:scale-90 transition-all duration-150 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
-          title="View Full Profile to Judge (Up Arrow)"
-        >
-          <Info className="w-5 h-5 group-hover:scale-110 transition-transform" />
-          <span className="sr-only">Info</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={onLike}
-          disabled={disabled}
-          className="group relative w-14 h-14 rounded-full bg-gradient-to-tr from-rose-500 to-pink-500 text-white flex items-center justify-center shadow-xl shadow-rose-500/35 hover:shadow-rose-500/50 hover:scale-105 active:scale-90 transition-all duration-150 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
-          title="Like (Right Arrow or Swipe Right)"
-        >
-          <Heart className="w-7 h-7 fill-white stroke-[1.5] group-hover:scale-110 transition-transform" />
-          <span className="sr-only">Like</span>
-        </button>
-      </div>
-
-      <div className="hidden sm:flex items-center gap-3 text-[10px] text-slate-400 pt-0.5">
-        <span className="flex items-center gap-1">
-          <kbd className="px-1 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[9px] text-slate-300">Z</kbd> Undo
-        </span>
-        <span className="text-slate-600">•</span>
-        <span className="flex items-center gap-1">
-          <kbd className="px-1 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[9px] text-slate-300">←</kbd> Pass
-        </span>
-        <span className="text-slate-600">•</span>
-        <span className="flex items-center gap-1">
-          <kbd className="px-1 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[9px] text-slate-300">→</kbd> Like
-        </span>
-        <span className="text-slate-600">•</span>
-        <span className="flex items-center gap-1">
-          <kbd className="px-1 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[9px] text-slate-300">↑</kbd> Details
-        </span>
-      </div>
+      <button
+        type="button"
+        onClick={onLike}
+        disabled={disabled}
+        className="group w-16 h-16 rounded-full bg-gradient-to-tr from-[#ff385c] to-[#ff5e7a] text-white flex items-center justify-center shadow-[0_12px_28px_-6px_rgba(255,56,92,0.5)] hover:shadow-[0_16px_32px_-6px_rgba(255,56,92,0.65)] hover:-translate-y-0.5 active:scale-90 transition-all duration-200 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+        title="Like"
+        aria-label="Like"
+      >
+        <Heart className="w-7 h-7 fill-white stroke-[1.5] group-hover:scale-110 transition-transform duration-200" />
+      </button>
     </div>
   );
 };

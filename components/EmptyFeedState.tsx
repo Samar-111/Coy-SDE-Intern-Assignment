@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { RotateCcw, Heart, CheckCircle2 } from 'lucide-react';
+import { RotateCcw, Heart, Flame } from 'lucide-react';
 
 interface EmptyFeedStateProps {
   onReset: () => void;
@@ -17,40 +17,38 @@ export const EmptyFeedState: React.FC<EmptyFeedStateProps> = ({
   isResetting,
 }) => {
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-slate-900/60 rounded-3xl border border-slate-800/80 my-auto shadow-xl">
-      <div className="w-16 h-16 rounded-full bg-slate-800/80 border border-slate-700/80 flex items-center justify-center text-rose-400 mb-4 shadow-inner">
-        <CheckCircle2 className="w-8 h-8 stroke-[1.5]" />
+    <div className="w-full h-full flex flex-col items-center justify-center p-7 text-center bg-white rounded-[28px] border border-[#eae3db] shadow-[0_14px_34px_-12px_rgba(24,22,21,0.1)] animate-pop-in">
+      <div className="w-16 h-16 rounded-full bg-[#fff1f3] text-[#ff385c] flex items-center justify-center mb-4">
+        <Flame className="w-8 h-8" />
       </div>
 
-      <h2 className="text-xl font-bold text-white mb-1">
-        You're All Caught Up!
+      <h2 className="text-xl font-bold text-[#181615] mb-1.5">
+        You're all caught up
       </h2>
-      <p className="text-xs text-slate-400 max-w-xs mb-5 leading-relaxed">
-        You have swiped through all available discovery profiles. In true Coy fashion, swiped profiles never appear again.
+      <p className="text-[13px] text-[#6f6a64] max-w-[240px] mb-6 leading-relaxed">
+        No new profiles right now. Check your matches or reset the feed to browse again.
       </p>
 
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-semibold mb-6">
-        <Heart className="w-3.5 h-3.5 fill-rose-400" />
-        <span>You made {matchCount} mutual match{matchCount === 1 ? '' : 'es'}!</span>
-      </div>
-
-      <div className="flex flex-col gap-2.5 w-full max-w-xs">
+      <div className="flex flex-col gap-2.5 w-full max-w-[230px]">
         {matchCount > 0 && (
           <button
+            type="button"
             onClick={onGoToMatches}
-            className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 text-white shadow-lg shadow-rose-500/25 transition-all cursor-pointer"
+            className="w-full py-3 px-4 rounded-2xl text-xs font-semibold bg-[#ff385c] hover:bg-[#f0284c] text-white shadow-[0_8px_20px_-6px_rgba(255,56,92,0.45)] flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
           >
-            View Your {matchCount} Match{matchCount === 1 ? '' : 'es'}
+            <Heart className="w-3.5 h-3.5 fill-white" />
+            <span>View {matchCount} match{matchCount === 1 ? '' : 'es'}</span>
           </button>
         )}
 
         <button
+          type="button"
           onClick={onReset}
           disabled={isResetting}
-          className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+          className="w-full py-3 px-4 rounded-2xl text-xs font-semibold bg-[#faf7f5] hover:bg-[#f0ebe4] text-[#181615] border border-[#e6dfd7] transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 active:scale-95"
         >
-          <RotateCcw className={`w-3.5 h-3.5 ${isResetting ? 'animate-spin text-rose-400' : ''}`} />
-          <span>{isResetting ? 'Resetting...' : 'Reset Demo Profiles'}</span>
+          <RotateCcw className={`w-3.5 h-3.5 ${isResetting ? 'animate-spin text-[#ff385c]' : ''}`} />
+          <span>{isResetting ? 'Resetting...' : 'Start over'}</span>
         </button>
       </div>
     </div>

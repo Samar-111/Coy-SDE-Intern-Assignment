@@ -3,17 +3,11 @@
 import React, { useState, useEffect } from 'react';
 import {
   Lock,
-  UserPlus,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
+  Plus,
   Share2,
   Trash2,
   Check,
-  Copy,
   X,
-  Phone,
-  Mail,
   Zap,
 } from 'lucide-react';
 import { Crush } from '@/lib/db';
@@ -22,9 +16,8 @@ interface HomeTabProps {
   onGoToDiscover: () => void;
 }
 
-export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
+export const HomeTab: React.FC<HomeTabProps> = () => {
   const [crushes, setCrushes] = useState<Crush[]>([]);
-  const [loading, setLoading] = useState(true);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isExtraSlotsOpen, setIsExtraSlotsOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -39,7 +32,6 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
 
   const loadCrushes = async () => {
     try {
-      setLoading(true);
       const res = await fetch('/api/crush', { cache: 'no-store' });
       const data = await res.json();
       if (data.success) {
@@ -47,8 +39,6 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
       }
     } catch (err) {
       console.error('Failed to load crushes:', err);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -100,13 +90,13 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
     }
   };
 
-  const handleCopyInvite = (id: string, name: string) => {
+  const handleCopyInvite = (id: string) => {
     const inviteUrl = `https://app.getcoy.com/invite?ref=${id.slice(0, 8)}`;
     navigator.clipboard.writeText(
-      `Hey! Someone you know secretly added you as their crush on Coy. Add your crushes double-blind: ${inviteUrl}`
+      `Someone you know secretly added you on Coy: ${inviteUrl}`
     );
     setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2500);
+    setTimeout(() => setCopiedId(null), 2200);
   };
 
   const maskContact = (contact: string) => {
@@ -124,46 +114,37 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
   const slotsAvailable = Math.max(0, TOTAL_SLOTS - crushes.length);
 
   return (
-    <div className="w-full max-w-md mx-auto flex-1 flex flex-col px-4 py-2 text-left pb-8 overflow-y-auto">
+    <div className="w-full flex-1 flex flex-col px-5 py-2 text-left overflow-y-auto">
       <div className="mb-5">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-semibold mb-2">
-          <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Double-Blind Encryption</span>
-        </div>
-        <h1 className="text-2xl font-black text-white tracking-tight">
-          Who's on your mind?
-        </h1>
-        <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-          Add up to {TOTAL_SLOTS} people you know in real life. No one ever knows unless they also add you back.
-        </p>
-
-        <div className="flex items-center justify-between mt-3 px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800">
-          <span className="text-xs font-medium text-slate-300">Crush Slots Used</span>
-          <span className="text-xs font-bold text-rose-400">
-            {crushes.length} / {TOTAL_SLOTS} filled
+        <div className="flex items-baseline justify-between">
+          <h1 className="text-[22px] font-bold text-[#181615] tracking-tight">
+            Your crushes
+          </h1>
+          <span className="text-xs font-semibold text-[#78726b]">
+            {crushes.length} of {TOTAL_SLOTS}
           </span>
         </div>
+        <p className="text-xs text-[#6f6a64] mt-1 leading-relaxed">
+          Add up to {TOTAL_SLOTS} people you know. They will only find out if they add you back.
+        </p>
       </div>
 
-      <div className="flex flex-col gap-3 mb-6">
-        {crushes.map((crush, index) => (
+      <div className="flex flex-col gap-3">
+        {crushes.map((crush) => (
           <div
             key={crush.id}
-            className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-900/90 border border-slate-800 flex flex-col gap-2.5 shadow-md relative overflow-hidden group"
+            className="p-4 rounded-[22px] bg-white border border-[#eae3db] shadow-sm flex flex-col gap-3 animate-pop-in"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400 font-bold">
+                <div className="w-11 h-11 rounded-full bg-[#fff1f3] text-[#ff385c] font-bold text-sm flex items-center justify-center">
                   {crush.name.charAt(0).toUpperCase()}
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-white flex items-center gap-1.5">
-                    <span>{crush.name}</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">
-                      Slot #{index + 1}
-                    </span>
+                  <div className="text-sm font-bold text-[#181615]">
+                    {crush.name}
                   </div>
-                  <div className="text-xs text-slate-400 font-mono mt-0.5">
+                  <div className="text-xs text-[#78726b] font-mono mt-0.5">
                     {maskContact(crush.contact)}
                   </div>
                 </div>
@@ -172,33 +153,34 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
               <button
                 type="button"
                 onClick={() => handleRemoveCrush(crush.id)}
-                className="p-2 text-slate-500 hover:text-rose-400 rounded-lg hover:bg-slate-800 transition-colors"
+                className="p-2 text-[#a39c93] hover:text-[#ff385c] rounded-full hover:bg-[#faf7f5] transition-colors cursor-pointer"
                 title="Remove crush"
+                aria-label="Remove crush"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[11px]">
-              <span className="text-emerald-400 font-medium flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Anonymous notification sent
+            <div className="flex items-center justify-between pt-2.5 border-t border-[#f3ede6] text-[11px]">
+              <span className="text-emerald-600 font-medium flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Waiting for match
               </span>
 
               <button
                 type="button"
-                onClick={() => handleCopyInvite(crush.id, crush.name)}
-                className="flex items-center gap-1 text-rose-400 hover:text-rose-300 font-semibold"
+                onClick={() => handleCopyInvite(crush.id)}
+                className="flex items-center gap-1 text-[#ff385c] hover:text-[#e02648] font-semibold cursor-pointer"
               >
                 {copiedId === crush.id ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-400">Link Copied!</span>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="text-emerald-600">Copied</span>
                   </>
                 ) : (
                   <>
                     <Share2 className="w-3.5 h-3.5" />
-                    <span>Send Invite</span>
+                    <span>Invite link</span>
                   </>
                 )}
               </button>
@@ -211,23 +193,23 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
             key={i}
             type="button"
             onClick={() => setIsAddModalOpen(true)}
-            className="p-4 rounded-2xl bg-slate-900/40 hover:bg-slate-900/80 border-2 border-dashed border-slate-700 hover:border-rose-500/50 flex items-center justify-between transition-all duration-200 cursor-pointer group text-left"
+            className="p-4 rounded-[22px] bg-white/60 hover:bg-white border border-dashed border-[#d9d0c5] hover:border-[#ff385c]/60 flex items-center justify-between transition-all duration-200 cursor-pointer group text-left active:scale-[0.99]"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-slate-800 group-hover:bg-rose-500/20 text-slate-400 group-hover:text-rose-400 flex items-center justify-center transition-colors">
-                <UserPlus className="w-5 h-5" />
+              <div className="w-11 h-11 rounded-full bg-[#f4efe9] group-hover:bg-[#fff1f3] text-[#78726b] group-hover:text-[#ff385c] flex items-center justify-center transition-colors">
+                <Plus className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-sm font-semibold text-slate-200 group-hover:text-white">
-                  Add Secret Crush #{crushes.length + i + 1}
+                <div className="text-sm font-semibold text-[#181615]">
+                  Add someone
                 </div>
-                <div className="text-xs text-slate-500">
-                  Enter mobile number or email address
+                <div className="text-xs text-[#8c857d]">
+                  Phone number or email
                 </div>
               </div>
             </div>
-            <span className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 group-hover:bg-rose-500 group-hover:text-white text-slate-300 transition-all">
-              + Add
+            <span className="text-xs font-semibold text-[#ff385c] opacity-80 group-hover:opacity-100 pr-1">
+              Add
             </span>
           </button>
         ))}
@@ -236,92 +218,73 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
           <button
             type="button"
             onClick={() => setIsExtraSlotsOpen(true)}
-            className="p-3.5 rounded-2xl bg-gradient-to-r from-purple-950/40 to-slate-900 border border-purple-500/30 flex items-center justify-between text-left hover:border-purple-500/60 transition-all"
+            className="p-4 rounded-[22px] bg-white border border-[#eae3db] hover:border-[#ff385c]/40 flex items-center justify-between text-left transition-all shadow-sm cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-[#fff1f3] text-[#ff385c] flex items-center justify-center">
                 <Zap className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-bold text-white">All 3 Slots Filled</div>
-                <div className="text-[11px] text-purple-300">Unlock Extra Crush Slots</div>
+                <div className="text-xs font-bold text-[#181615]">Need more slots?</div>
+                <div className="text-[11px] text-[#78726b]">Unlock extra crush slots</div>
               </div>
             </div>
-            <span className="text-xs font-semibold text-purple-400 hover:text-purple-300">
-              View Options →
-            </span>
+            <span className="text-xs font-semibold text-[#ff385c]">View</span>
           </button>
         )}
       </div>
 
-      <div className="mt-auto p-4 rounded-2xl bg-gradient-to-br from-rose-950/40 via-slate-900 to-slate-900 border border-rose-500/30 shadow-lg">
-        <div className="flex items-center gap-2 text-rose-400 font-bold text-xs uppercase tracking-wider mb-1">
-          <Sparkles className="w-4 h-4" />
-          <span>New Experience</span>
-        </div>
-        <h3 className="text-sm font-bold text-white mb-1">
-          Meet people on Campus with Discover
-        </h3>
-        <p className="text-xs text-slate-300 mb-3 leading-relaxed">
-          Browse students, swipe discreetly, and get matched double-blind!
-        </p>
-        <button
-          type="button"
-          onClick={onGoToDiscover}
-          className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-md shadow-rose-500/20 cursor-pointer"
-        >
-          <span>Open Discover Tab</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
-      </div>
-
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-sm rounded-3xl bg-slate-900 border border-slate-700/80 p-6 text-left shadow-2xl">
+        <div
+          onClick={() => setIsAddModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/45 backdrop-blur-sm animate-fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-[400px] rounded-t-[30px] sm:rounded-[30px] bg-[#faf7f5] border border-[#eae3db] p-6 text-left shadow-2xl animate-sheet-up"
+          >
             <button
+              type="button"
               onClick={() => setIsAddModalOpen(false)}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white rounded-full bg-slate-800"
+              className="absolute top-4 right-4 w-8 h-8 text-[#78726b] hover:text-[#181615] rounded-full bg-white border border-[#eae3db] flex items-center justify-center cursor-pointer"
+              aria-label="Close"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="w-10 h-10 rounded-2xl bg-rose-500/20 border border-rose-500/30 text-rose-400 flex items-center justify-center mb-3">
-              <UserPlus className="w-5 h-5" />
-            </div>
-
-            <h3 className="text-lg font-bold text-white mb-1">Add a Secret Crush</h3>
-            <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-              We send them an anonymous heads-up via WhatsApp/SMS. Neither of you learns who it is unless both add each other.
+            <h3 className="text-lg font-bold text-[#181615] mb-1">Add a crush</h3>
+            <p className="text-xs text-[#6f6a64] mb-4 leading-relaxed">
+              They get an anonymous heads-up. Your name stays hidden unless they add you too.
             </p>
 
             <form onSubmit={handleAddCrush} className="flex flex-col gap-3">
               <div>
-                <label className="text-[11px] font-semibold text-slate-300 block mb-1">
-                  Their Name / Nickname
+                <label className="text-[11px] font-semibold text-[#6f6a64] block mb-1">
+                  Name
                 </label>
                 <input
                   type="text"
                   value={crushName}
                   onChange={(e) => setCrushName(e.target.value)}
-                  placeholder="e.g. Tara (Psych batch)"
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500"
+                  placeholder="First name or nickname"
+                  className="w-full bg-white border border-[#e4ddd4] rounded-2xl px-3.5 py-2.5 text-xs text-[#181615] placeholder-[#a39c93] focus:outline-none focus:border-[#ff385c]"
                   required
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-[11px] font-semibold text-slate-300">
-                    Contact Method
+                  <label className="text-[11px] font-semibold text-[#6f6a64]">
+                    Contact
                   </label>
-                  <div className="flex gap-2">
+                  <div className="flex gap-1.5">
                     <button
                       type="button"
                       onClick={() => setContactType('phone')}
-                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-lg transition-colors ${
+                      className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full transition-colors cursor-pointer ${
                         contactType === 'phone'
-                          ? 'bg-rose-500 text-white'
-                          : 'bg-slate-800 text-slate-400'
+                          ? 'bg-[#181615] text-white'
+                          : 'bg-white border border-[#e4ddd4] text-[#78726b]'
                       }`}
                     >
                       Phone
@@ -329,10 +292,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
                     <button
                       type="button"
                       onClick={() => setContactType('email')}
-                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-lg transition-colors ${
+                      className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full transition-colors cursor-pointer ${
                         contactType === 'email'
-                          ? 'bg-rose-500 text-white'
-                          : 'bg-slate-800 text-slate-400'
+                          ? 'bg-[#181615] text-white'
+                          : 'bg-white border border-[#e4ddd4] text-[#78726b]'
                       }`}
                     >
                       Email
@@ -345,19 +308,19 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
                     <select
                       value={countryCode}
                       onChange={(e) => setCountryCode(e.target.value)}
-                      className="bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-rose-500"
+                      className="bg-white border border-[#e4ddd4] rounded-2xl px-2.5 py-2.5 text-xs text-[#181615] focus:outline-none focus:border-[#ff385c]"
                     >
-                      <option value="+91">+91 (IN)</option>
-                      <option value="+1">+1 (US)</option>
-                      <option value="+44">+44 (UK)</option>
-                      <option value="+971">+971 (AE)</option>
+                      <option value="+91">+91</option>
+                      <option value="+1">+1</option>
+                      <option value="+44">+44</option>
+                      <option value="+971">+971</option>
                     </select>
                     <input
                       type="tel"
                       value={crushContact}
                       onChange={(e) => setCrushContact(e.target.value)}
                       placeholder="98765 43210"
-                      className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500"
+                      className="flex-1 bg-white border border-[#e4ddd4] rounded-2xl px-3.5 py-2.5 text-xs text-[#181615] placeholder-[#a39c93] focus:outline-none focus:border-[#ff385c]"
                       required
                     />
                   </div>
@@ -366,32 +329,32 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
                     type="email"
                     value={crushContact}
                     onChange={(e) => setCrushContact(e.target.value)}
-                    placeholder="crush@campus.edu"
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500"
+                    placeholder="name@college.edu"
+                    className="w-full bg-white border border-[#e4ddd4] rounded-2xl px-3.5 py-2.5 text-xs text-[#181615] placeholder-[#a39c93] focus:outline-none focus:border-[#ff385c]"
                     required
                   />
                 )}
               </div>
 
-              <div className="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/60 text-[11px] text-slate-400 flex items-center gap-2 mt-1">
-                <Lock className="w-3.5 h-3.5 text-rose-400 shrink-0" />
-                <span>Encrypted & completely double-blind.</span>
+              <div className="flex items-center gap-2 text-[11px] text-[#78726b] pt-1">
+                <Lock className="w-3.5 h-3.5 text-[#ff385c] shrink-0" />
+                <span>Private until mutual.</span>
               </div>
 
               <div className="flex gap-2.5 mt-2">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 transition-colors"
+                  className="flex-1 py-3 rounded-2xl bg-white border border-[#e4ddd4] text-[#6f6a64] text-xs font-semibold hover:text-[#181615] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-semibold hover:from-rose-600 transition-all shadow-md shadow-rose-500/20 disabled:opacity-50"
+                  className="flex-1 py-3 rounded-2xl bg-[#ff385c] hover:bg-[#f0284c] text-white text-xs font-semibold transition-all shadow-[0_8px_20px_-6px_rgba(255,56,92,0.45)] disabled:opacity-50 cursor-pointer active:scale-95"
                 >
-                  {isSubmitting ? 'Adding...' : 'Add Secretly'}
+                  {isSubmitting ? 'Adding...' : 'Add secretly'}
                 </button>
               </div>
             </form>
@@ -400,51 +363,56 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onGoToDiscover }) => {
       )}
 
       {isExtraSlotsOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-sm rounded-3xl bg-slate-900 border border-purple-500/40 p-6 text-center shadow-2xl">
+        <div
+          onClick={() => setIsExtraSlotsOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-sm animate-fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-[360px] rounded-[30px] bg-[#faf7f5] border border-[#eae3db] p-6 text-center shadow-2xl animate-pop-in"
+          >
             <button
+              type="button"
               onClick={() => setIsExtraSlotsOpen(false)}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white rounded-full bg-slate-800"
+              className="absolute top-4 right-4 w-8 h-8 text-[#78726b] hover:text-[#181615] rounded-full bg-white border border-[#eae3db] flex items-center justify-center cursor-pointer"
+              aria-label="Close"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/30 text-purple-400 flex items-center justify-center mx-auto mb-3">
+            <div className="w-12 h-12 rounded-full bg-[#fff1f3] text-[#ff385c] flex items-center justify-center mx-auto mb-3">
               <Zap className="w-6 h-6" />
             </div>
 
-            <h3 className="text-xl font-bold text-white mb-1">Get Extra Crush Slots</h3>
-            <p className="text-xs text-slate-300 mb-5 leading-relaxed">
-              Coy gives 3 free slots. You can unlock additional slots to nominate more people from your campus!
+            <h3 className="text-lg font-bold text-[#181615] mb-1">Extra crush slots</h3>
+            <p className="text-xs text-[#6f6a64] mb-5 leading-relaxed">
+              Your 3 free slots are full. Unlock more slots to add more people.
             </p>
 
             <div className="flex flex-col gap-2.5 mb-5 text-left">
-              <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between">
+              <div className="p-3.5 rounded-2xl bg-white border border-[#eae3db] flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-bold text-white">+3 Extra Slots</div>
-                  <div className="text-[10px] text-slate-400">One-time pass for this season</div>
+                  <div className="text-xs font-bold text-[#181615]">+3 Extra Slots</div>
+                  <div className="text-[11px] text-[#78726b]">Add 3 more contacts</div>
                 </div>
-                <span className="text-xs font-bold text-purple-400">₹199 / $2.99</span>
+                <span className="text-xs font-bold text-[#ff385c]">₹199</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between">
+              <div className="p-3.5 rounded-2xl bg-white border border-[#eae3db] flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-bold text-white">Refer 2 Friends</div>
-                  <div className="text-[10px] text-slate-400">Unlock 1 free permanent slot</div>
+                  <div className="text-xs font-bold text-[#181615]">Invite 2 Friends</div>
+                  <div className="text-[11px] text-[#78726b]">Earn 1 extra slot</div>
                 </div>
-                <span className="text-xs font-bold text-emerald-400">FREE</span>
+                <span className="text-xs font-bold text-emerald-600">Free</span>
               </div>
-            </div>
-
-            <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-[11px] mb-4">
-              Assignment Note: Extra slots demo view only — no payment required!
             </div>
 
             <button
+              type="button"
               onClick={() => setIsExtraSlotsOpen(false)}
-              className="w-full py-2.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold hover:bg-slate-700 transition-colors"
+              className="w-full py-3 rounded-2xl bg-[#181615] text-white text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
             >
-              Close
+              Done
             </button>
           </div>
         </div>

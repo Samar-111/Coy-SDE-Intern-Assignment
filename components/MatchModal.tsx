@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Heart, Sparkles, MessageCircle, ArrowRight, X } from 'lucide-react';
+import { Heart, MessageCircle, X } from 'lucide-react';
 import { Profile } from '@/lib/db';
 
 interface MatchModalProps {
@@ -18,81 +18,71 @@ export const MatchModal: React.FC<MatchModalProps> = ({
   if (!matchedProfile) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-sm rounded-3xl bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border border-slate-700/80 p-6 text-center shadow-2xl overflow-hidden">
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-48 h-48 bg-rose-500/25 rounded-full blur-3xl pointer-events-none" />
-
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-[360px] rounded-[32px] bg-[#faf7f5] border border-[#eae3db] p-7 text-center shadow-2xl overflow-hidden animate-pop-in"
+      >
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white bg-slate-800/60 hover:bg-slate-800 transition-colors"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full text-[#78726b] hover:text-[#181615] bg-white border border-[#eae3db] flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Close"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold mb-3">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Double-Blind Match</span>
-        </div>
+        <div className="relative flex items-center justify-center mt-2 mb-6">
+          <Heart className="w-3.5 h-3.5 text-[#ff385c] fill-[#ff385c] absolute -top-2 left-16 animate-float-up-1 pointer-events-none" />
+          <Heart className="w-4 h-4 text-[#ff6b85] fill-[#ff6b85] absolute top-1 right-16 animate-float-up-2 pointer-events-none" />
+          <Heart className="w-3 h-3 text-[#ff385c] fill-[#ff385c] absolute -bottom-1 left-24 animate-float-up-3 pointer-events-none" />
 
-        <h2 className="text-3xl font-extrabold tracking-tight text-white mb-1">
-          It's a Match!
-        </h2>
-        <p className="text-xs text-slate-400 mb-6">
-          Both you and <span className="text-white font-medium">{matchedProfile.name}</span> liked each other. Neither knew until right now!
-        </p>
-
-        <div className="flex items-center justify-center gap-3 mb-6 relative">
-          <div className="relative">
-            <div className="w-20 h-20 rounded-full border-3 border-rose-400 overflow-hidden shadow-lg bg-slate-800 flex items-center justify-center">
-              <span className="text-xl font-bold text-slate-200">You</span>
-            </div>
+          <div className="w-[88px] h-[88px] rounded-full border-4 border-white overflow-hidden shadow-lg bg-[#181615] flex items-center justify-center animate-avatar-left">
+            <span className="text-base font-bold text-white">You</span>
           </div>
 
-          <div className="z-10 -mx-3 w-10 h-10 rounded-full bg-gradient-to-tr from-rose-500 to-pink-500 flex items-center justify-center shadow-lg shadow-rose-500/40 animate-bounce">
+          <div className="z-10 -mx-3.5 w-11 h-11 rounded-full bg-[#ff385c] border-4 border-[#faf7f5] flex items-center justify-center shadow-md animate-heart-beat">
             <Heart className="w-5 h-5 text-white fill-white" />
           </div>
 
-          <div className="relative">
-            <div className="w-20 h-20 rounded-full border-3 border-pink-400 overflow-hidden shadow-lg bg-slate-800">
-              <img
-                src={matchedProfile.photo}
-                alt={matchedProfile.name}
-                className="w-full h-full object-cover"
-              />
-            </div>
+          <div className="w-[88px] h-[88px] rounded-full border-4 border-white overflow-hidden shadow-lg bg-[#ebe4dc] animate-avatar-right">
+            <img
+              src={matchedProfile.photo}
+              alt={matchedProfile.name}
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
 
-        <div className="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3 mb-6 text-left">
-          <div className="font-semibold text-white text-sm">
-            {matchedProfile.name}, {matchedProfile.age}
-          </div>
-          <div className="text-xs text-rose-300 mb-1">
-            {matchedProfile.college} • {matchedProfile.city}
-          </div>
-          <p className="text-xs text-slate-300 line-clamp-2 italic">
-            "{matchedProfile.bio}"
-          </p>
-        </div>
+        <h2 className="text-[28px] font-extrabold tracking-tight text-[#181615] mb-1">
+          It's a match!
+        </h2>
+        <p className="text-[13px] text-[#6f6a64] mb-6 leading-relaxed">
+          You and <span className="text-[#181615] font-semibold">{matchedProfile.name}</span> both liked each other.
+        </p>
 
         <div className="flex flex-col gap-2.5">
           <button
+            type="button"
             onClick={() => {
               onClose();
               onViewMatches();
             }}
-            className="w-full py-3 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white shadow-lg shadow-rose-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95"
+            className="w-full py-3.5 px-4 rounded-2xl font-semibold text-sm bg-[#ff385c] hover:bg-[#f0284c] text-white shadow-[0_10px_24px_-6px_rgba(255,56,92,0.5)] flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95"
           >
-            <MessageCircle className="w-4 h-4" />
-            <span>View in Matches</span>
-            <ArrowRight className="w-4 h-4 ml-1" />
+            <MessageCircle className="w-4 h-4 fill-white" />
+            <span>Say hello</span>
           </button>
 
           <button
+            type="button"
             onClick={onClose}
-            className="w-full py-2.5 px-4 rounded-xl font-medium text-xs text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
+            className="w-full py-2.5 px-4 rounded-2xl font-semibold text-xs text-[#78726b] hover:text-[#181615] hover:bg-[#f0ebe4] transition-colors cursor-pointer"
           >
-            Keep Swiping
+            Keep swiping
           </button>
         </div>
       </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Navbar } from '@/components/Navbar';
+import { TopBar, BottomNav } from '@/components/Navbar';
 import { SwipeCard } from '@/components/SwipeCard';
 import { SwipeButtons } from '@/components/SwipeButtons';
 import { MatchModal } from '@/components/MatchModal';
@@ -10,7 +10,6 @@ import { HomeTab } from '@/components/HomeTab';
 import { EmptyFeedState } from '@/components/EmptyFeedState';
 import { ProfileDetailModal } from '@/components/ProfileDetailModal';
 import { Profile } from '@/lib/db';
-import { Sparkles, Layers } from 'lucide-react';
 
 export default function CoyDiscoverApp() {
   const [activeTab, setActiveTab] = useState<'home' | 'discover' | 'matches'>('discover');
@@ -22,6 +21,7 @@ export default function CoyDiscoverApp() {
   const [buttonTrigger, setButtonTrigger] = useState<'like' | 'pass' | null>(null);
   const [selectedProfileForDetails, setSelectedProfileForDetails] = useState<Omit<Profile, 'hasLikedUser'> | null>(null);
   const [historyCount, setHistoryCount] = useState(0);
+  const [dragProgress, setDragProgress] = useState(0);
 
   const loadData = useCallback(async () => {
     try {
@@ -55,6 +55,7 @@ export default function CoyDiscoverApp() {
     setFeed((prev) => prev.filter((p) => p.id !== profileId));
     setHistoryCount((prev) => prev + 1);
     setButtonTrigger(null);
+    setDragProgress(0);
 
     try {
       const res = await fetch('/api/swipe', {
@@ -124,6 +125,7 @@ export default function CoyDiscoverApp() {
       await fetch('/api/reset', { method: 'POST' });
       setHistoryCount(0);
       setButtonTrigger(null);
+      setDragProgress(0);
       await loadData();
     } catch (err) {
       console.error('Failed to reset demo:', err);
@@ -132,21 +134,18 @@ export default function CoyDiscoverApp() {
     }
   };
 
-  return (
-    <main className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between">
-      <Navbar
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        matchCount={matches.length}
-        onReset={handleReset}
-        isResetting={isResetting}
-      />
+  const bgScale = 0.94 + dragProgress * 0.06;
+  const bgTranslateY = 12 - dragProgress * 12;
+  const bgOpacity = 0.72 + dragProgress * 0.28;
 
-      <div className="w-full flex-1 flex flex-col items-center justify-center relative overflow-hidden py-1 px-3">
+  return (
+    <main className="w-full max-w-[430px] h-[100dvh] sm:h-[90dvh] sm:max-h-[820px] sm:rounded-[38px] bg-[#faf7f5] text-[#181615] sm:border sm:border-[#e6dfd7] sm:shadow-[0_28px_70px_-18px_rgba(24,22,21,0.18)] flex flex-col overflow-hidden relative">
+      <TopBar onReset={handleReset} isResetting={isResetting} />
+
+      <div className="w-full flex-1 flex flex-col items-center justify-center relative overflow-hidden">
         {loading ? (
-          <div className="flex flex-col items-center gap-3 text-slate-400">
-            <div className="w-10 h-10 border-[3px] border-rose-500/20 border-t-rose-500 rounded-full animate-spin" />
-            <span className="text-xs font-medium">Loading discovery feed...</span>
+          <div className="flex flex-col items-center gap-3 text-[#78726b]">
+            <div className="w-8 h-8 border-[3px] border-[#ff385c]/20 border-t-[#ff385c] rounded-full animate-spin" />
           </div>
         ) : activeTab === 'home' ? (
           <HomeTab onGoToDiscover={() => setActiveTab('discover')} />
@@ -156,21 +155,8 @@ export default function CoyDiscoverApp() {
             onGoToDiscover={() => setActiveTab('discover')}
           />
         ) : (
-          <div className="w-full max-w-sm flex-1 flex flex-col justify-between items-center h-full max-h-[660px]">
-            <div className="w-full flex items-center justify-between px-2 mb-1.5 text-xs text-slate-300">
-              <div className="flex items-center gap-1.5 font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-rose-400" />
-                <span>Campus Discovery</span>
-              </div>
-              {feed.length > 0 && (
-                <div className="flex items-center gap-1 font-mono text-[11px] bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-full text-slate-300">
-                  <Layers className="w-3 h-3 text-slate-400" />
-                  <span>{feed.length} remaining</span>
-                </div>
-              )}
-            </div>
-
-            <div className="relative w-full aspect-[3/4.4] max-h-[510px]">
+          <div className="w-full flex-1 flex flex-col justify-between items-center px-4 pt-1 pb-2 overflow-hidden">
+            <div className="relative w-full flex-1 min-h-0">
               {feed.length === 0 ? (
                 <EmptyFeedState
                   onReset={handleReset}
@@ -181,7 +167,14 @@ export default function CoyDiscoverApp() {
               ) : (
                 <>
                   {feed.length > 1 && (
-                    <div className="absolute inset-0 scale-[0.98] translate-y-1 rounded-3xl overflow-hidden pointer-events-none transition-all duration-200">
+                    <div
+                      style={{
+                        transform: `scale(${bgScale}) translateY(${bgTranslateY}px)`,
+                        opacity: bgOpacity,
+                        transition: dragProgress === 0 ? 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease' : 'none',
+                      }}
+                      className="absolute inset-0 rounded-[28px] overflow-hidden pointer-events-none"
+                    >
                       <SwipeCard
                         key={feed[1].id}
                         profile={feed[1]}
@@ -200,6 +193,7 @@ export default function CoyDiscoverApp() {
                     triggerSwipe={buttonTrigger}
                     onSwipeAnimationEnd={handleSwipeAnimationEnd}
                     onOpenDetails={(p) => setSelectedProfileForDetails(p)}
+                    onDragProgress={setDragProgress}
                   />
                 </>
               )}
@@ -209,7 +203,6 @@ export default function CoyDiscoverApp() {
               <SwipeButtons
                 onPass={() => setButtonTrigger('pass')}
                 onLike={() => setButtonTrigger('like')}
-                onInfo={() => setSelectedProfileForDetails(feed[0])}
                 onRewind={handleRewind}
                 canRewind={historyCount > 0}
                 disabled={Boolean(buttonTrigger)}
@@ -218,6 +211,12 @@ export default function CoyDiscoverApp() {
           </div>
         )}
       </div>
+
+      <BottomNav
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        matchCount={matches.length}
+      />
 
       <ProfileDetailModal
         profile={selectedProfileForDetails}
@@ -240,10 +239,6 @@ export default function CoyDiscoverApp() {
           setActiveTab('matches');
         }}
       />
-
-      <footer className="w-full text-center py-2 text-[10px] text-slate-400 border-t border-slate-900">
-        Coy Discover • Double-Blind Secret Crush Guarantee
-      </footer>
     </main>
   );
 }

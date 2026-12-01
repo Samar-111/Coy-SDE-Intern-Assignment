@@ -1,88 +1,100 @@
 'use client';
 
 import React from 'react';
-import { Heart, Compass, MessageCircle, Home, RotateCcw } from 'lucide-react';
+import { Heart, Flame, MessageCircle, RotateCcw } from 'lucide-react';
 
-interface NavbarProps {
-  activeTab: 'home' | 'discover' | 'matches';
-  setActiveTab: (tab: 'home' | 'discover' | 'matches') => void;
-  matchCount: number;
+interface TopBarProps {
   onReset: () => void;
   isResetting: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({
+export const TopBar: React.FC<TopBarProps> = ({ onReset, isResetting }) => {
+  return (
+    <header className="w-full px-5 pt-4 pb-2 flex items-center justify-between shrink-0">
+      <div className="flex items-center gap-1.5">
+        <span className="font-black text-[26px] leading-none tracking-[-0.04em] text-[#181615]">
+          coy<span className="text-[#ff385c]">.</span>
+        </span>
+      </div>
+
+      <button
+        type="button"
+        onClick={onReset}
+        disabled={isResetting}
+        className="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-[#e8e1d9] text-[#6f6a64] hover:text-[#181615] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-90 cursor-pointer"
+        title="Reset Demo"
+        aria-label="Reset Demo"
+      >
+        <RotateCcw className={`w-4 h-4 ${isResetting ? 'animate-spin text-[#ff385c]' : ''}`} />
+      </button>
+    </header>
+  );
+};
+
+interface BottomNavProps {
+  activeTab: 'home' | 'discover' | 'matches';
+  setActiveTab: (tab: 'home' | 'discover' | 'matches') => void;
+  matchCount: number;
+}
+
+export const BottomNav: React.FC<BottomNavProps> = ({
   activeTab,
   setActiveTab,
   matchCount,
-  onReset,
-  isResetting,
 }) => {
   return (
-    <header className="w-full max-w-md mx-auto px-4 pt-3 pb-2 flex items-center justify-between z-30">
-      <div className="flex items-center gap-2">
-        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-pink-400 flex items-center justify-center shadow-lg shadow-rose-500/30">
-          <Heart className="w-4 h-4 text-white fill-white animate-pulse" />
-        </div>
-        <div className="flex flex-col">
-          <span className="font-extrabold text-xl tracking-tight text-white flex items-center gap-1">
-            coy<span className="text-rose-500 text-2xl leading-none">.</span>
-          </span>
-        </div>
-      </div>
-
-      <div className="flex items-center bg-slate-900/90 border border-slate-800/80 p-1 rounded-full shadow-inner backdrop-blur-md">
+    <nav className="w-full px-4 pb-4 pt-2 shrink-0">
+      <div className="w-full bg-white/95 backdrop-blur-md border border-[#eae3db] rounded-[22px] p-1.5 flex items-center justify-around shadow-[0_8px_24px_-8px_rgba(24,22,21,0.1)]">
         <button
+          type="button"
           onClick={() => setActiveTab('home')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200 active:scale-95 cursor-pointer ${
             activeTab === 'home'
-              ? 'bg-slate-800 text-white shadow-sm'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'bg-[#181615] text-white shadow-sm'
+              : 'text-[#78726b] hover:text-[#181615]'
           }`}
-          title="Placeholder Home Tab"
         >
-          <Home className="w-3.5 h-3.5" />
+          <Heart className={`w-4 h-4 ${activeTab === 'home' ? 'fill-white' : ''}`} />
           <span>Home</span>
         </button>
 
         <button
+          type="button"
           onClick={() => setActiveTab('discover')}
-          className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200 active:scale-95 cursor-pointer ${
             activeTab === 'discover'
-              ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-md shadow-rose-500/25'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'bg-[#ff385c] text-white shadow-[0_4px_14px_-2px_rgba(255,56,92,0.45)]'
+              : 'text-[#78726b] hover:text-[#181615]'
           }`}
         >
-          <Compass className="w-3.5 h-3.5" />
+          <Flame className={`w-4 h-4 ${activeTab === 'discover' ? 'fill-white' : ''}`} />
           <span>Discover</span>
         </button>
 
         <button
+          type="button"
           onClick={() => setActiveTab('matches')}
-          className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
+          className={`relative flex-1 flex items-center justify-center gap-2 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200 active:scale-95 cursor-pointer ${
             activeTab === 'matches'
-              ? 'bg-slate-800 text-white shadow-sm'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'bg-[#181615] text-white shadow-sm'
+              : 'text-[#78726b] hover:text-[#181615]'
           }`}
         >
-          <MessageCircle className="w-3.5 h-3.5" />
+          <MessageCircle className={`w-4 h-4 ${activeTab === 'matches' ? 'fill-white' : ''}`} />
           <span>Matches</span>
           {matchCount > 0 && (
-            <span className="min-w-4 h-4 px-1 rounded-full bg-rose-500 text-[10px] font-bold text-white flex items-center justify-center animate-bounce">
+            <span
+              className={`min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold flex items-center justify-center transition-transform ${
+                activeTab === 'matches'
+                  ? 'bg-[#ff385c] text-white'
+                  : 'bg-[#ff385c] text-white'
+              }`}
+            >
               {matchCount}
             </span>
           )}
         </button>
       </div>
-
-      <button
-        onClick={onReset}
-        disabled={isResetting}
-        className="p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors border border-transparent hover:border-slate-700/60"
-        title="Reset Demo & Profiles"
-      >
-        <RotateCcw className={`w-4 h-4 ${isResetting ? 'animate-spin text-rose-400' : ''}`} />
-      </button>
-    </header>
+    </nav>
   );
 };
